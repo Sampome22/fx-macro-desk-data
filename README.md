@@ -12,7 +12,7 @@ Un job GitHub Actions (`.github/workflows/update.yml`) scarica i dati da fonti u
 
 GitHub può avviare i run programmati con alcuni minuti di ritardo (a volte di più nei momenti di carico). Nessun run nel weekend.
 
-**Intraday**: quotazioni CNBC (proxy) di rendimenti USA/Bund/Gilt, TIPS, BTP/OAT, EUR/USD, GBP/USD, VIX, MOVE, Brent e future Fed Funds 1-13 → `intraday.json` (ultimi 10 giorni), `daily-closes.json` (una chiusura per seduta, per sempre), `fed-path.json`; controllo nuovi comunicati Fed/BCE/BoE (il testo viene scaricato solo quando compare un comunicato nuovo). Le fonti ufficiali lente vengono riscaricate se l'ultimo scaricamento ha più di 6 ore.
+**Intraday**: quotazioni CNBC (proxy) di rendimenti USA/Bund/Gilt, TIPS, BTP/OAT, EUR/USD, GBP/USD, VIX, MOVE, Brent e future Fed Funds 1-13 → `intraday.json` (ultimi 10 giorni), `daily-closes.json` (una chiusura per seduta, per sempre), `fed-path.json`; controllo nuovi comunicati Fed/BCE/BoE (il testo viene scaricato solo quando compare un comunicato nuovo). Le fonti ufficiali lente vengono riscaricate se l'ultimo scaricamento ha più di 6 ore; dopo le 14:20 di Roma (13:20 UTC) i cambi di riferimento BCE vengono riscaricati finché non compare il fixing del giorno.
 **Completo**: tutte le fonti + snapshot del punteggio (`score-history.json`).
 Commit solo se un file dati è cambiato; se è cambiato solo `status.json`, al massimo un commit ogni 2 ore.
 
@@ -21,6 +21,7 @@ Commit solo se un file dati è cambiato; se è cambiato solo `status.json`, al m
 |---|---|---|
 | `market.json` | Gilt 2a (curva BoE), 5a, 10a (IADB), SONIA, Bank Rate, forward OIS SONIA 3/6/9/12m (BoE); €STR, tasso depositi, forward curva AAA 3/6/9/12m (BCE); TIPS 5/10a, breakeven 5/10a, VIX, Brent, WTI, Henry Hub, gas UE mensile (FRED) | ufficiale |
 | `cftc.json` | CFTC COT EUR e GBP: legacy (non commerciali) e TFF (dealer, asset manager, leveraged funds, altri), ~5 anni | ufficiale |
+| `ecb.json` | Copia delle serie BCE lette dalla pagina (tasso depositi, €STR, curva AAA spot e forward, cambi di riferimento USD e GBP) | ufficiale |
 | `statements.json` | Testo dell'ultimo e del penultimo comunicato di politica monetaria Fed, BCE, BoE | ufficiale |
 | `intraday.json` | Quotazioni intraday CNBC, ultimi 10 giorni | proxy |
 | `daily-closes.json` | Ultima quotazione CNBC vista dal job per seduta (data di New York) | proxy |

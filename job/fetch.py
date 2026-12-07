@@ -218,6 +218,22 @@ def run_market():
            "series": M}
     return out
 
+# ------------------------------------------------------------------ BCE: copia delle serie lette dalla pagina (il Data Portal a volte risponde al browser senza CORS)
+ECB_KEYS = {"FM/D.U2.EUR.4F.KR.DFR.LEV": "2025-05-01", "EST/B.EU000A2X2A25.WT": "2025-05-01", "EXR/D.USD.EUR.SP00.A": "2022-08-01", "EXR/D.GBP.EUR.SP00.A": "2022-08-01"}
+ECB_KEYS.update({f"YC/B.U2.EUR.4F.G_N_A.SV_C_YM.{k}": "2025-05-01" for k in ["SR_3M", "SR_6M", "SR_1Y", "SR_2Y", "IF_3M", "IF_6M", "IF_9M", "IF_1Y"]})
+def run_ecb(only=None):
+    old = (load("ecb.json", {}) or {}).get("series", {}); out = dict(old)
+    for key, since in ECB_KEYS.items():
+        if only and not key.startswith(only): continue
+        st = since if isinstance(since, str) else days_ago(since); o = old.get(key) or {}
+        try:
+            pts = merge_pts(o.get("pts"), ecb(key, st), st)
+            out[key] = {"status": "ok", "error": None, "fetched": NOW_ISO, "last": pts[-1], "pts": pts}
+        except Exception as e:
+            log("ERRORE BCE", key, e)
+            out[key] = {"status": "error", "error": str(e)[:300], "fetched": o.get("fetched"), "last": o.get("last"), "pts": o.get("pts", []), "failed_at": NOW_ISO}
+    return {"schema": "fxdesk.ecb/1", "updated": NOW_ISO, "source": "BCE Data Portal (data-api.ecb.europa.eu), serie identiche a quelle lette dalla pagina", "kind": "off", "series": out}
+
 # ------------------------------------------------------------------ CFTC legacy + TFF
 CFTC = {"eur": "099741", "gbp": "096742"}
 def run_cftc():
@@ -413,6 +429,11 @@ def main():
     S = run_statements()
     src.update({f"statements_{k}": v for k, v in S["status"].items()})
     if dump("statements.json", S): changed.append("statements.json")
+    # fixing BCE (14:15 CET): nei run intraday, se manca il fixing di oggi, riscarica solo i cambi di riferimento
+    E0 = load("ecb.json", {}); lastx = (((E0.get("series") or {}).get("EXR/D.USD.EUR.SP00.A") or {}).get("last") or {}).get("p")
+    if mode != "full" and E0 and NOW.weekday() < 5 and NOW.hour * 60 + NOW.minute >= 13 * 60 + 20 and (lastx or "") < NOW.date().isoformat():
+        E = run_ecb("EXR/")
+        if dump("ecb.json", E, True): changed.append("ecb.json")
     mk = load("market.json", {})
     age_h = (NOW - dt.datetime.fromisoformat(mk["updated"].replace("Z", "+00:00"))).total_seconds() / 3600 if mk.get("updated") else 1e9
     last_slow = status.get("last_slow_run")
@@ -421,6 +442,8 @@ def main():
         M = run_market()
         for k, v in M["series"].items(): src["market_" + k] = {"status": v["status"], "last": (v.get("last") or {}).get("p"), **({"error": v["error"]} if v.get("error") else {})}
         if dump("market.json", M, True): changed.append("market.json")
+        E = run_ecb(); src.update({"ecb_mirror": {"status": "ok" if all(v["status"] == "ok" for v in E["series"].values()) else "error", "errors": [k for k, v in E["series"].items() if v["status"] != "ok"]}})
+        if dump("ecb.json", E, True): changed.append("ecb.json")
         CF = run_cftc(); src.update({f"cftc_{k}": v for k, v in CF["status"].items()})
         if dump("cftc.json", CF, True): changed.append("cftc.json")
         status["last_slow_run"] = NOW_ISO
