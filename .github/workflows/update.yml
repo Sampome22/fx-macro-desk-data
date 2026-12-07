@@ -1,0 +1,55 @@
+name: update-data
+# Orari in UTC (GitHub). Europe/Rome = UTC+1 in inverno, UTC+2 in estate. GitHub può avviare i job in ritardo di alcuni minuti (a volte di più).
+on:
+  schedule:
+    - cron: "0,30 6-21 * * 1-5"   # intraday: ogni 30 min, 06:00-21:30 UTC, lun-ven
+    - cron: "0,30 22 * * 1-5"     # intraday: 22:00 e 22:30 UTC
+    - cron: "45 21 * * 1-5"       # run completo serale dopo la chiusura USA (+ snapshot del punteggio)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "intraday | full"
+        default: "full"
+        required: true
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Modalità
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "45 21 * * 1-5" ]; then echo "mode=full" >> "$GITHUB_OUTPUT";
+          else echo "mode=intraday" >> "$GITHUB_OUTPUT"; fi
+      - name: Scarica dati (ogni fonte isolata)
+        run: python job/fetch.py "${{ steps.mode.outputs.mode }}"
+      - name: Snapshot del punteggio (stesse regole della pagina, solo run completo)
+        if: steps.mode.outputs.mode == 'full'
+        continue-on-error: true
+        run: |
+          pip install --quiet playwright==1.49.1
+          python -m playwright install --with-deps chromium > /dev/null
+          python job/score_snapshot.py
+      - name: Commit (solo se qualcosa è cambiato)
+        run: |
+          git config user.name "fx-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then echo "nessun cambiamento"; exit 0; fi
+          # se è cambiato solo status.json, committa al massimo ogni 2 ore (evita commit inutili)
+          if [ "$(git diff --cached --name-only)" = "data/status.json" ]; then
+            last=$(git log -1 --format=%ct -- data/status.json || echo 0); now=$(date +%s)
+            if [ $((now - last)) -lt 7200 ]; then echo "solo status.json, ultimo commit < 2h: salto"; exit 0; fi
+          fi
+          git commit -q -m "dati ${{ steps.mode.outputs.mode }} $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1

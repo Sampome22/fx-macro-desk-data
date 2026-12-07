@@ -1,0 +1,137 @@
+{
+ "sources": {
+  "cnbc": {
+   "status": "ok",
+   "n": 27,
+   "last_quote": "2026-12-07T09:28:16Z"
+  },
+  "statements_fed": {
+   "status": "ok",
+   "latest": "2026-10-28"
+  },
+  "statements_ecb": {
+   "status": "ok",
+   "latest": "2026-10-29"
+  },
+  "statements_boe": {
+   "status": "ok",
+   "latest": "2026-11-04"
+  },
+  "market_gilt_10y": {
+   "status": "ok",
+   "last": "2026-12-02"
+  },
+  "market_gilt_5y": {
+   "status": "ok",
+   "last": "2026-12-02"
+  },
+  "market_sonia": {
+   "status": "ok",
+   "last": "2026-12-02"
+  },
+  "market_bank_rate": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_gilt_2y": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_boe_ois_fwd_3m": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_boe_ois_fwd_6m": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_boe_ois_fwd_9m": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_boe_ois_fwd_12m": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_estr": {
+   "status": "ok",
+   "last": "2026-12-04"
+  },
+  "market_ecb_dfr": {
+   "status": "ok",
+   "last": "2026-12-07"
+  },
+  "market_ecb_fwd_3m": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_ecb_fwd_6m": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_ecb_fwd_9m": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_ecb_fwd_12m": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_us_tips10": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_us_tips5": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_us_bei10": {
+   "status": "ok",
+   "last": "2026-12-04"
+  },
+  "market_us_bei5": {
+   "status": "ok",
+   "last": "2026-12-04"
+  },
+  "market_vix": {
+   "status": "ok",
+   "last": "2026-12-03"
+  },
+  "market_brent": {
+   "status": "ok",
+   "last": "2026-12-01"
+  },
+  "market_wti": {
+   "status": "ok",
+   "last": "2026-12-01"
+  },
+  "market_henry_hub": {
+   "status": "ok",
+   "last": "2026-12-01"
+  },
+  "market_gas_eu_monthly": {
+   "status": "ok",
+   "last": "2026-10-01"
+  },
+  "cftc_legacy": {
+   "status": "ok",
+   "last": "2026-12-01"
+  },
+  "cftc_tff": {
+   "status": "ok",
+   "last": "2026-12-01"
+  }
+ },
+ "last_slow_run": "2026-12-07T09:28:17Z",
+ "schema": "fxdesk.status/1",
+ "last_run": "2026-12-07T09:28:17Z",
+ "last_mode": "full",
+ "changed_last_run": [
+  "intraday.json",
+  "daily-closes.json",
+  "statements.json",
+  "market.json",
+  "cftc.json"
+ ],
+ "last_data_change": "2026-12-07T09:28:17Z"
+}
