@@ -1,11 +1,11 @@
 {
  "schema": "fxdesk.score-history/1",
- "updated": "2026-12-07T09:52:20Z",
+ "updated": "2026-12-07T10:08:56Z",
  "note": "Un record per seduta (data di New York), calcolato dalla pagina pubblicata con le regole predefinite (RULE_DEFAULT, rules fxdesk:rules:v5).",
  "days": [
   {
    "date": "2026-12-07",
-   "ts": "2026-12-07T09:52:29.269Z",
+   "ts": "2026-12-07T10:09:00.196Z",
    "source": "github-actions",
    "rules": "fxdesk:rules:v5",
    "pairs": {
@@ -117,13 +117,13 @@
         "w_eff": 1,
         "dir": 0,
         "contrib": 0,
-        "value": -6.75,
+        "value": -5.82,
         "unit": "pb",
         "thr": 15,
         "as_of": "2026-12-07",
         "inputs": {
-         "btp_bund_bp": 98.8,
-         "d20_bp": -6.7
+         "btp_bund_bp": 99.3,
+         "d20_bp": -5.8
         }
        },
        {
@@ -132,12 +132,12 @@
         "w_eff": 0.5,
         "dir": -1,
         "contrib": -0.062,
-        "value": -0.775,
+        "value": -0.785,
         "unit": "z",
         "thr": 0.5,
         "as_of": null,
         "inputs": {
-         "diff_z": -0.78
+         "diff_z": -0.79
         }
        }
       ]
@@ -169,13 +169,13 @@
         "w_eff": 1,
         "dir": -1,
         "contrib": -0.333,
-        "value": -5.27,
+        "value": -5.209,
         "unit": "%",
         "thr": null,
         "as_of": "2026-12-07",
         "inputs": {
-         "px": 1.0848,
-         "ma50": 1.1106,
+         "px": 1.0855,
+         "ma50": 1.11062,
          "ma200": 1.14515
         }
        },
@@ -185,12 +185,12 @@
         "w_eff": 1,
         "dir": -1,
         "contrib": -0.333,
-        "value": 4.577,
+        "value": 5.12,
         "unit": "%",
         "thr": 20,
         "as_of": "2026-12-07",
         "inputs": {
-         "pos_pct": 4.6,
+         "pos_pct": 5.1,
          "hi": 1.2078,
          "lo": 1.0789
         }
@@ -313,7 +313,7 @@
         "inputs": {
          "gilt_ust10_bp": 16,
          "d20_bp": -10,
-         "gbpusd_d20_pip": -231
+         "gbpusd_d20_pip": -216
         }
        },
        {
@@ -359,14 +359,14 @@
         "w_eff": 1,
         "dir": -1,
         "contrib": -0.333,
-        "value": -2.816,
+        "value": -2.793,
         "unit": "%",
         "thr": null,
         "as_of": "2026-12-07",
         "inputs": {
-         "px": 1.2996,
-         "ma50": 1.32337,
-         "ma200": 1.33725
+         "px": 1.2999,
+         "ma50": 1.32338,
+         "ma200": 1.33726
         }
        },
        {
@@ -375,12 +375,12 @@
         "w_eff": 1,
         "dir": -1,
         "contrib": -0.333,
-        "value": 8.508,
+        "value": 8.824,
         "unit": "%",
         "thr": 20,
         "as_of": "2026-12-07",
         "inputs": {
-         "pos_pct": 8.5,
+         "pos_pct": 8.8,
          "hi": 1.3867,
          "lo": 1.2915
         }
