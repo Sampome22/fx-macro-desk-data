@@ -219,7 +219,7 @@ def run_market():
     return out
 
 # ------------------------------------------------------------------ BCE: copia delle serie lette dalla pagina (il Data Portal a volte risponde al browser senza CORS)
-ECB_KEYS = {"FM/D.U2.EUR.4F.KR.DFR.LEV": "2025-05-01", "EST/B.EU000A2X2A25.WT": "2025-05-01", "EXR/D.USD.EUR.SP00.A": "2022-08-01", "EXR/D.GBP.EUR.SP00.A": "2022-08-01"}
+ECB_KEYS = {"FM/D.U2.EUR.4F.KR.DFR.LEV": "2023-01-01", "EST/B.EU000A2X2A25.WT": "2025-05-01", "EXR/D.USD.EUR.SP00.A": "2022-08-01", "EXR/D.GBP.EUR.SP00.A": "2022-08-01"}
 ECB_KEYS.update({f"YC/B.U2.EUR.4F.G_N_A.SV_C_YM.{k}": "2025-05-01" for k in ["SR_3M", "SR_6M", "SR_1Y", "SR_2Y", "IF_3M", "IF_6M", "IF_9M", "IF_1Y"]})
 def run_ecb(only=None):
     old = (load("ecb.json", {}) or {}).get("series", {}); out = dict(old)
