@@ -2,8 +2,8 @@
  "sources": {
   "cnbc": {
    "status": "ok",
-   "n": 27,
-   "last_quote": "2026-12-07T10:04:59Z"
+   "n": 28,
+   "last_quote": "2026-12-07T23:33:01Z"
   },
   "statements_fed": {
    "status": "ok",
@@ -35,23 +35,23 @@
   },
   "market_gilt_2y": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_boe_ois_fwd_3m": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_boe_ois_fwd_6m": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_boe_ois_fwd_9m": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_boe_ois_fwd_12m": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_estr": {
    "status": "ok",
@@ -63,39 +63,39 @@
   },
   "market_ecb_fwd_3m": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_ecb_fwd_6m": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_ecb_fwd_9m": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_ecb_fwd_12m": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_us_tips10": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_us_tips5": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_us_bei10": {
    "status": "ok",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
   },
   "market_us_bei5": {
    "status": "ok",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
   },
   "market_vix": {
    "status": "ok",
-   "last": "2026-12-03"
+   "last": "2026-12-04"
   },
   "market_brent": {
    "status": "ok",
@@ -131,18 +131,18 @@
    "n": 7
   }
  },
- "last_slow_run": "2026-12-07T10:04:59Z",
+ "last_slow_run": "2026-12-07T23:33:02Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-07T10:04:59Z",
- "last_mode": "full",
+ "last_run": "2026-12-07T23:33:02Z",
+ "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
   "fed-path.json",
-  "seb.json",
+  "ecb.json",
   "market.json",
   "ecb.json"
  ],
- "last_data_change": "2026-12-07T10:04:59Z",
+ "last_data_change": "2026-12-07T23:33:02Z",
  "last_seb_run": "2026-12-07T10:04:59Z"
 }
