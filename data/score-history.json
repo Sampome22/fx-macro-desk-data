@@ -1,11 +1,11 @@
 {
  "schema": "fxdesk.score-history/1",
- "updated": "2026-12-07T09:48:39Z",
+ "updated": "2026-12-07T09:52:20Z",
  "note": "Un record per seduta (data di New York), calcolato dalla pagina pubblicata con le regole predefinite (RULE_DEFAULT, rules fxdesk:rules:v5).",
  "days": [
   {
    "date": "2026-12-07",
-   "ts": "2026-12-07T09:48:48.715Z",
+   "ts": "2026-12-07T09:52:29.269Z",
    "source": "github-actions",
    "rules": "fxdesk:rules:v5",
    "pairs": {
@@ -117,13 +117,13 @@
         "w_eff": 1,
         "dir": 0,
         "contrib": 0,
-        "value": -6.57,
+        "value": -6.75,
         "unit": "pb",
         "thr": 15,
         "as_of": "2026-12-07",
         "inputs": {
-         "btp_bund_bp": 99,
-         "d20_bp": -6.6
+         "btp_bund_bp": 98.8,
+         "d20_bp": -6.7
         }
        },
        {
@@ -169,13 +169,13 @@
         "w_eff": 1,
         "dir": -1,
         "contrib": -0.333,
-        "value": -5.227,
+        "value": -5.27,
         "unit": "%",
         "thr": null,
         "as_of": "2026-12-07",
         "inputs": {
-         "px": 1.0853,
-         "ma50": 1.11061,
+         "px": 1.0848,
+         "ma50": 1.1106,
          "ma200": 1.14515
         }
        },
@@ -185,12 +185,12 @@
         "w_eff": 1,
         "dir": -1,
         "contrib": -0.333,
-        "value": 4.965,
+        "value": 4.577,
         "unit": "%",
         "thr": 20,
         "as_of": "2026-12-07",
         "inputs": {
-         "pos_pct": 5,
+         "pos_pct": 4.6,
          "hi": 1.2078,
          "lo": 1.0789
         }
@@ -313,7 +313,7 @@
         "inputs": {
          "gilt_ust10_bp": 16,
          "d20_bp": -10,
-         "gbpusd_d20_pip": -227
+         "gbpusd_d20_pip": -231
         }
        },
        {
@@ -359,14 +359,14 @@
         "w_eff": 1,
         "dir": -1,
         "contrib": -0.333,
-        "value": -2.786,
+        "value": -2.816,
         "unit": "%",
         "thr": null,
         "as_of": "2026-12-07",
         "inputs": {
-         "px": 1.3,
-         "ma50": 1.32338,
-         "ma200": 1.33726
+         "px": 1.2996,
+         "ma50": 1.32337,
+         "ma200": 1.33725
         }
        },
        {
@@ -375,12 +375,12 @@
         "w_eff": 1,
         "dir": -1,
         "contrib": -0.333,
-        "value": 8.929,
+        "value": 8.508,
         "unit": "%",
         "thr": 20,
         "as_of": "2026-12-07",
         "inputs": {
-         "pos_pct": 8.9,
+         "pos_pct": 8.5,
          "hi": 1.3867,
          "lo": 1.2915
         }

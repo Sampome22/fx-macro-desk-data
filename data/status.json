@@ -3,7 +3,7 @@
   "cnbc": {
    "status": "ok",
    "n": 27,
-   "last_quote": "2026-12-07T09:45:24Z"
+   "last_quote": "2026-12-07T09:49:04Z"
   },
   "statements_fed": {
    "status": "ok",
@@ -126,16 +126,15 @@
    "errors": []
   }
  },
- "last_slow_run": "2026-12-07T09:45:24Z",
+ "last_slow_run": "2026-12-07T09:49:05Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-07T09:45:24Z",
+ "last_run": "2026-12-07T09:49:05Z",
  "last_mode": "full",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "fed-path.json",
   "market.json",
   "ecb.json"
  ],
- "last_data_change": "2026-12-07T09:45:24Z"
+ "last_data_change": "2026-12-07T09:49:05Z"
 }
