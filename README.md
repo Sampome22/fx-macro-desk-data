@@ -12,6 +12,8 @@ Un job GitHub Actions (`.github/workflows/update.yml`) scarica i dati da fonti u
 
 GitHub può avviare i run programmati con alcuni minuti di ritardo (a volte di più nei momenti di carico). Nessun run nel weekend.
 
+**SEB (opinione):** nel run completo e una volta al mattino (06:00-08:59 UTC). API pubblica `/mapi/v2/reports`. Se l'API fallisce si conserva l'ultimo elenco buono, oppure una lista manuale senza estratti.
+
 **Intraday**: quotazioni CNBC (proxy) di rendimenti USA/Bund/Gilt, TIPS, BTP/OAT, EUR/USD, GBP/USD, VIX, MOVE, Brent e future Fed Funds 1-13 → `intraday.json` (ultimi 10 giorni), `daily-closes.json` (una chiusura per seduta, per sempre), `fed-path.json`; controllo nuovi comunicati Fed/BCE/BoE (il testo viene scaricato solo quando compare un comunicato nuovo). Le fonti ufficiali lente vengono riscaricate se l'ultimo scaricamento ha più di 6 ore; dopo le 14:20 di Roma (13:20 UTC) i cambi di riferimento BCE vengono riscaricati finché non compare il fixing del giorno.
 **Completo**: tutte le fonti + snapshot del punteggio (`score-history.json`).
 Commit solo se un file dati è cambiato; se è cambiato solo `status.json`, al massimo un commit ogni 2 ore.
@@ -27,6 +29,7 @@ Commit solo se un file dati è cambiato; se è cambiato solo `status.json`, al m
 | `daily-closes.json` | Ultima quotazione CNBC vista dal job per seduta (data di New York) | proxy |
 | `fed-path.json` | Tassi impliciti dei future Fed Funds per mese, una istantanea per seduta + intraday 10 giorni | proxy (calcolato) |
 | `score-history.json` | Un record di punteggio per seduta (schema `fxdesk.score-history/1`), calcolato dalla pagina stessa con le regole predefinite | calcolato |
+| `seb.json` | Report pubblici SEB Macro & FICC (FX Radar, FX Pilot, Short-term fair values e note G10 FX recenti): titolo, data, tipo, orizzonte della serie, URL, citazione letterale 1-2 frasi su EUR/USD/EUR/GBP/USD se presente. Opinione di banca, non dato ufficiale. | opinione |
 | `status.json` | Ora dell'ultimo run, modalità, stato ed errore per ogni fonte | — |
 
 Ogni serie ha `source`, `url`, `kind` (off/proxy), `status` (ok/error), `error`, `fetched`, `last` (data e valore). Se una fonte fallisce si conserva l'ultimo valore buono con la sua data e l'errore viene registrato.

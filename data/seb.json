@@ -1,0 +1,154 @@
+{
+ "schema": "fxdesk.seb/1",
+ "kind": "opinion",
+ "mode": "api",
+ "source": "SEB Macro & FICC Research, API pubblica research.sebgroup.com/mapi/v2/reports",
+ "url": "https://research.sebgroup.com/macro-ficc",
+ "note": "Opinione di banca, non dato ufficiale, fuori dal punteggio. Gli estratti sono citazioni letterali del testo pubblicato da SEB; nessuna sintesi nostra.",
+ "fetched": "2026-12-07T10:03:54Z",
+ "status": "ok",
+ "error": null,
+ "reports": [
+  {
+   "id": 84251,
+   "title": "Mature Cycle Rollercoaster",
+   "heading": "FX Pilot",
+   "report_type": "FX Pilot",
+   "horizon": "medio periodo (temi da trimestre). In alcuni numeri SEB titola una sezione «G10 FX - The Big Picture»",
+   "date": "2026-12-02",
+   "published": "2026-12-02T10:54:01.1601756+01:00",
+   "url": "https://research.sebgroup.com/macro-ficc/reports/84251",
+   "mentions": {
+    "eurusd": true,
+    "gbpusd": false,
+    "eur": true,
+    "gbp": true,
+    "usd": true
+   },
+   "focus_g10": true,
+   "excerpt": "EURUSD near-term bounce potential but USD supported until peak Fed; France risks in H2 2027 GBP vulnerable – risk premium priced out, positioning long, BOE needs to deliver",
+   "has_attachment": true
+  },
+  {
+   "id": 84107,
+   "title": "France: Fiscal adjustment or escalating confrontation?",
+   "heading": "SEB FI & FX Strategy",
+   "report_type": "SEB FI & FX Strategy",
+   "horizon": "nota periodica su tassi e valute; SEB non dichiara un orizzonte fisso",
+   "date": "2026-11-27",
+   "published": "2026-11-27T06:30:53.067899+01:00",
+   "url": "https://research.sebgroup.com/macro-ficc/reports/84107",
+   "mentions": {
+    "eurusd": true,
+    "gbpusd": false,
+    "eur": true,
+    "gbp": false,
+    "usd": true
+   },
+   "focus_g10": true,
+   "excerpt": "EUR/USD has moved lower with the 10Y rate differential. USD short rates: Hawkish Fed challenged by shaky equity markets.",
+   "has_attachment": false
+  },
+  {
+   "id": 80567,
+   "title": "The Carry Trade’s Final Stretch",
+   "heading": "FX Pilot",
+   "report_type": "FX Pilot",
+   "horizon": "medio periodo (temi da trimestre). In alcuni numeri SEB titola una sezione «G10 FX - The Big Picture»",
+   "date": "2026-09-08",
+   "published": "2026-09-08T13:04:10.4001138+02:00",
+   "url": "https://research.sebgroup.com/macro-ficc/reports/80567",
+   "mentions": {
+    "eurusd": true,
+    "gbpusd": false,
+    "eur": true,
+    "gbp": true,
+    "usd": true
+   },
+   "focus_g10": true,
+   "excerpt": "EURUSD range bound, test low during winter but break out higher in spring. GBP inconclusive – carry supports but hikes overpriced; fiscal premium can return, politics dependent.",
+   "has_attachment": true
+  },
+  {
+   "id": 80414,
+   "title": "Update on G10 and Asian FX",
+   "heading": "Short-term fair values",
+   "report_type": "Short-term fair values",
+   "horizon": "breve periodo (fair value G10 e Asia); il commento è spesso nei grafici in allegato",
+   "date": "2026-09-01",
+   "published": "2026-09-01T13:01:58.0221784+02:00",
+   "url": "https://research.sebgroup.com/macro-ficc/reports/80414",
+   "mentions": {
+    "eurusd": false,
+    "gbpusd": false,
+    "eur": true,
+    "gbp": false,
+    "usd": true
+   },
+   "focus_g10": true,
+   "excerpt": null,
+   "has_attachment": true
+  },
+  {
+   "id": 79303,
+   "title": "Update on G10 and Asian FX",
+   "heading": "Short-term fair values",
+   "report_type": "Short-term fair values",
+   "horizon": "breve periodo (fair value G10 e Asia); il commento è spesso nei grafici in allegato",
+   "date": "2026-08-04",
+   "published": "2026-08-04T10:09:09.5335443+02:00",
+   "url": "https://research.sebgroup.com/macro-ficc/reports/79303",
+   "mentions": {
+    "eurusd": false,
+    "gbpusd": false,
+    "eur": true,
+    "gbp": false,
+    "usd": true
+   },
+   "focus_g10": true,
+   "excerpt": null,
+   "has_attachment": true
+  },
+  {
+   "id": 77091,
+   "title": "A quick update on the main G10 technical drivers",
+   "heading": "FX Radar",
+   "report_type": "FX Radar",
+   "horizon": "breve periodo; analisi tecnica sui driver G10 (momentum, posizionamento, stagionalità)",
+   "date": "2026-06-02",
+   "published": "2026-06-02T13:06:45.507896+02:00",
+   "url": "https://research.sebgroup.com/macro-ficc/reports/77091",
+   "mentions": {
+    "eurusd": true,
+    "gbpusd": false,
+    "eur": true,
+    "gbp": false,
+    "usd": true
+   },
+   "focus_g10": true,
+   "excerpt": "Looking beyond the short term, EUR/USD has traded within a relatively narrow range over the past year (1.15-1.20), highlighting the absence of a dollar trend. Since  our last update, both NOK/SEK and USD/JPY have traded in line with our expectations.",
+   "has_attachment": true
+  },
+  {
+   "id": 75901,
+   "title": "A quick update on the main G10 technical drivers",
+   "heading": "FX Radar",
+   "report_type": "FX Radar",
+   "horizon": "breve periodo; analisi tecnica sui driver G10 (momentum, posizionamento, stagionalità)",
+   "date": "2026-05-05",
+   "published": "2026-05-05T11:59:24.3940487+02:00",
+   "url": "https://research.sebgroup.com/macro-ficc/reports/75901",
+   "mentions": {
+    "eurusd": true,
+    "gbpusd": false,
+    "eur": true,
+    "gbp": false,
+    "usd": true
+   },
+   "focus_g10": true,
+   "excerpt": "EUR/USD technical momentum is approaching a long signal, while positioning and mean reversion are both neutral – leaving room for upside pressure. Negative technical momentum in USD is reflected in currency signals across the board.",
+   "has_attachment": true
+  }
+ ],
+ "updated": "2026-12-07T10:03:54Z"
+}

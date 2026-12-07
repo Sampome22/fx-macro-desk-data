@@ -5,7 +5,7 @@ Modalità:
              controllo nuovi comunicati Fed/BCE/BoE; fonti ufficiali lente solo se market.json ha più di SLOW_MAX_H ore.
   full     : tutto (ufficiali BoE/BCE/FRED, CFTC, comunicati, intraday). Lo snapshot del punteggio lo fa job/score_snapshot.py.
 Ogni fonte è isolata: se fallisce si registra stato/errore e si conserva l'ultimo valore buono con la sua data. Nessun numero inventato."""
-import csv, io, json, os, re, sys, time, html, zipfile, datetime as dt, urllib.request, urllib.error
+import csv, io, json, os, re, sys, time, html, zipfile, datetime as dt, urllib.request, urllib.error, urllib.parse, urllib.parse
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 import xlsx
@@ -418,7 +418,186 @@ def run_intraday():
         log("ERRORE CNBC", e); st["cnbc"] = {"status": "error", "error": str(e)[:300], "failed_at": NOW_ISO}
     return I, C, FP, st
 
-# ------------------------------------------------------------------ main
+# ------------------------------------------------------------------ SEB Macro & FICC (opinione di banca, non dato ufficiale)
+# API pubblica usata dal sito: GET /mapi/v2/reports?reporttype=...&nbrows=N  e  /mapi/v2/reports/{id}
+# Si interroga poche volte al giorno (run completo + una volta al mattino). Nessuna sintesi nostra: solo titolo, data, link e citazione letterale.
+SEB_API = "https://research.sebgroup.com/mapi/v2/reports"
+SEB_PAGE = "https://research.sebgroup.com/macro-ficc/reports/{id}"
+# serie richieste dal brief + altre note G10 FX pubblicate da SEB (tipi ufficiali dell'API)
+SEB_PRIMARY = ["FX Radar", "FX Pilot", "Short-term fair values"]
+SEB_OTHER = ["SEB FI & FX Strategy", "FX Ringside", "FX positioning", "FX Quant and Positioning Weekly", "FX Seasonality", "FX trade recommendation"]
+SEB_HORIZON = {
+    "FX Radar": "breve periodo; analisi tecnica sui driver G10 (momentum, posizionamento, stagionalità)",
+    "FX Pilot": "medio periodo (temi da trimestre). In alcuni numeri SEB titola una sezione «G10 FX - The Big Picture»",
+    "Short-term fair values": "breve periodo (fair value G10 e Asia); il commento è spesso nei grafici in allegato",
+    "SEB FI & FX Strategy": "nota periodica su tassi e valute; SEB non dichiara un orizzonte fisso",
+    "FX Ringside": "nota FX; orizzonte non dichiarato in modo fisso",
+    "FX positioning": "nota sul posizionamento FX; orizzonte non dichiarato in modo fisso",
+    "FX Quant and Positioning Weekly": "nota settimanale su posizionamento; orizzonte non dichiarato in modo fisso",
+    "FX Seasonality": "nota sulla stagionalità FX; orizzonte non dichiarato in modo fisso",
+    "FX trade recommendation": "nota FX; orizzonte non dichiarato in modo fisso",
+}
+# lista di riserva, usata solo se l'API è bloccata o richiede login. Link verificati HTTP 200 il 7/12/2026. Senza estratti.
+SEB_MANUAL = [
+    {"id": 84251, "title": "Mature Cycle Rollercoaster", "report_type": "FX Pilot", "date": "2026-12-02", "url": "https://research.sebgroup.com/macro-ficc/reports/84251"},
+    {"id": 84107, "title": "France: Fiscal adjustment or escalating confrontation?", "report_type": "SEB FI & FX Strategy", "date": "2026-11-27", "url": "https://research.sebgroup.com/macro-ficc/reports/84107"},
+    {"id": 80414, "title": "Update on G10 and Asian FX", "report_type": "Short-term fair values", "date": "2026-09-01", "url": "https://research.sebgroup.com/macro-ficc/reports/80414"},
+    {"id": 77091, "title": "A quick update on the main G10 technical drivers", "report_type": "FX Radar", "date": "2026-06-02", "url": "https://research.sebgroup.com/macro-ficc/reports/77091"},
+    {"id": 72402, "title": "Cyclical recovery meets structural constraints", "report_type": "FX Pilot", "date": "2026-02-10", "url": "https://research.sebgroup.com/macro-ficc/reports/72402"},
+]
+
+def seb_plain(html_txt):
+    s = re.sub(r"(?i)<br\s*/?>", "\n", html_txt or "")
+    s = re.sub(r"(?i)</(p|li|h[1-6]|div|tr)>", "\n", s)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    s = re.sub(r"[ \t]+", " ", s)
+    s = re.sub(r"\n[ \t]+", "\n", s)
+    s = re.sub(r"\n{2,}", "\n", s)
+    return s.strip()
+
+_PAIR = re.compile(r"EUR\s*/\s*USD|EURUSD|EUR-USD|GBP\s*/\s*USD|GBPUSD|GBP-USD|EUR\s*/\s*GBP", re.I)
+_CCY = re.compile(r"\b(?:EUR|GBP|USD)\b|\beuros?\b|\bdollars?\b|\bsterling\b|\bsterlina\b", re.I)
+
+def seb_mentions(blob):
+    return {
+        "eurusd": bool(re.search(r"EUR\s*/\s*USD|EURUSD|EUR-USD", blob, re.I)),
+        "gbpusd": bool(re.search(r"GBP\s*/\s*USD|GBPUSD|GBP-USD", blob, re.I)),
+        "eur": bool(re.search(r"\bEUR\b|\beuros?\b", blob, re.I)),
+        "gbp": bool(re.search(r"\bGBP\b|\bsterling\b|\bsterlina\b", blob, re.I)),
+        "usd": bool(re.search(r"\bUSD\b|\bdollars?\b", blob, re.I)),
+    }
+
+def seb_excerpt(plain):
+    """1-2 frasi letterali che citano EUR/USD, EUR, GBP o USD. Nessuna riscrittura."""
+    if not plain: return None
+    parts = []
+    for block in re.split(r"\n+", plain):
+        block = block.strip(" -•*\t")
+        if not block: continue
+        bits = re.split(r"(?<=[.!?])\s+(?=[A-Z(\"“])", block)
+        parts.extend(b.strip() for b in bits if b.strip())
+    hits = [p for p in parts if _PAIR.search(p) or _CCY.search(p)]
+    # preferisci le frasi con il pair, poi le altre, ma nell'ordine del testo
+    # scarta didascalie tipo "Misvaluations EUR vs ccy" (niente verbo, niente frase)
+    def useful(p):
+        return len(p) >= 60 or bool(_PAIR.search(p) and len(p) >= 40)
+    hits = [p for p in hits if useful(p)]
+    pref = [p for p in hits if _PAIR.search(p)] or hits
+    if not pref: return None
+    first = pref[0]
+    out = [first]
+    # seconda frase: una su GBP o sul pair, se c'è, per non perdere la sterlina quando la prima parla di EUR/USD
+    rest = [p for p in hits if p != first]
+    gbp = [p for p in rest if re.search(r"GBP\s*/\s*USD|GBPUSD|\bGBP\b|sterling", p, re.I)]
+    nxt = (gbp[0] if gbp else None) or (rest[0] if rest else None)
+    if nxt: out.append(nxt)
+    text = " ".join(out)
+    if len(text) > 420:
+        text = text[:417].rsplit(" ", 1)[0] + "…"
+    return text
+
+def seb_date(iso):
+    if not iso: return None
+    # "2026-12-02T10:54:01.16+01:00" o con frazione lunga
+    m = re.match(r"(\d{4}-\d{2}-\d{2})T", iso)
+    return m.group(1) if m else iso[:10]
+
+def seb_item(r):
+    typ = (r.get("reportType") or r.get("heading") or "").strip()
+    title = (r.get("title") or "").strip()
+    plain = seb_plain(r.get("text") or "")
+    blob = " ".join([title, typ, plain])
+    men = seb_mentions(blob)
+    excerpt = seb_excerpt(plain)
+    aid = r.get("articleId")
+    pub = r.get("publishedDate") or ""
+    return {
+        "id": aid,
+        "title": title,
+        "heading": (r.get("heading") or typ).strip(),
+        "report_type": typ,
+        "horizon": SEB_HORIZON.get(typ, "orizzonte non dichiarato in modo fisso"),
+        "date": seb_date(pub),
+        "published": pub,
+        "url": SEB_PAGE.format(id=aid),
+        "mentions": men,
+        "focus_g10": any(men.values()),
+        "excerpt": excerpt,
+        "has_attachment": bool(r.get("attachment")),
+    }
+
+def seb_list(report_type, n=2):
+    q = urllib.parse.urlencode({"reporttype": report_type, "nbrows": n})
+    time.sleep(0.8)  # cortesia: una richiesta alla volta
+    d = json.loads(get(SEB_API + "?" + q, timeout=30, tries=2))
+    if not isinstance(d, dict) or "reports" not in d:
+        raise RuntimeError(f"SEB: risposta inattesa per {report_type}")
+    return d.get("reports") or []
+
+def seb_blocked(err):
+    t = str(err).lower()
+    return any(k in t for k in ("401", "403", "login", "unauthorized", "forbidden", "access denied"))
+
+def run_seb():
+    old = load("seb.json", {})
+    try:
+        seen, rows = set(), []
+        for typ, n in [(t, 2) for t in SEB_PRIMARY] + [(t, 1) for t in SEB_OTHER]:
+            try:
+                for r in seb_list(typ, n):
+                    aid = r.get("articleId")
+                    if not aid or aid in seen: continue
+                    seen.add(aid)
+                    rows.append(seb_item(r))
+            except Exception as e:
+                if typ in SEB_PRIMARY:
+                    raise
+                log("SEB tipo secondario saltato", typ, e)
+        # solo report recenti per le serie secondarie (le serie principali restano, anche se vecchie: è l'ultimo numero)
+        cut = (NOW.date() - dt.timedelta(days=400)).isoformat()
+        rows = [r for r in rows if r.get("report_type") in SEB_PRIMARY or (r.get("date") or "") >= cut]
+        rows.sort(key=lambda x: x.get("date") or "", reverse=True)
+        if not rows:
+            raise RuntimeError("SEB: nessun report restituito")
+        return {"schema": "fxdesk.seb/1", "kind": "opinion", "mode": "api",
+                "source": "SEB Macro & FICC Research, API pubblica research.sebgroup.com/mapi/v2/reports",
+                "url": "https://research.sebgroup.com/macro-ficc",
+                "note": "Opinione di banca, non dato ufficiale, fuori dal punteggio. Gli estratti sono citazioni letterali del testo pubblicato da SEB; nessuna sintesi nostra.",
+                "fetched": NOW_ISO, "status": "ok", "error": None, "reports": rows}
+    except Exception as e:
+        log("ERRORE SEB", e)
+        if old.get("reports") and old.get("mode") == "api":
+            old = dict(old); old["status"] = "error"; old["error"] = str(e)[:300]; old["failed_at"] = NOW_ISO
+            return old
+        # fallback: lista manuale, senza estratti
+        rows = []
+        for m in SEB_MANUAL:
+            typ = m["report_type"]
+            rows.append({**m, "heading": typ, "horizon": SEB_HORIZON.get(typ, ""), "published": None,
+                         "mentions": {}, "focus_g10": None, "excerpt": None, "has_attachment": None})
+        return {"schema": "fxdesk.seb/1", "kind": "opinion", "mode": "manual",
+                "source": "lista manuale di link verificati (l'API SEB non era leggibile)",
+                "url": "https://research.sebgroup.com/macro-ficc",
+                "note": "Opinione di banca, non dato ufficiale, fuori dal punteggio. Lista curata a mano: solo titolo, data e link, senza estratto.",
+                "fetched": NOW_ISO, "status": "error",
+                "error": str(e)[:300], "reports": rows}
+
+def should_fetch_seb(mode, last_iso):
+    if mode == "full":
+        return True
+    # una volta al mattino (06:00-08:59 UTC ≈ 07-10 Roma d'inverno), se oggi non è già stato scaricato
+    morning = 6 <= NOW.hour <= 8
+    if not morning:
+        return False
+    if not last_iso:
+        return True
+    try:
+        last = dt.datetime.fromisoformat(last_iso.replace("Z", "+00:00"))
+        return last.astimezone(ZoneInfo("Europe/Rome")).date() < NOW.astimezone(ZoneInfo("Europe/Rome")).date()
+    except Exception:
+        return True
+
 def main():
     mode = (sys.argv[1] if len(sys.argv) > 1 else "full").strip()
     status = load("status.json", {"sources": {}})
@@ -429,6 +608,12 @@ def main():
     S = run_statements()
     src.update({f"statements_{k}": v for k, v in S["status"].items()})
     if dump("statements.json", S): changed.append("statements.json")
+    last_seb = (load("seb.json", {}) or {}).get("fetched") or (load("seb.json", {}) or {}).get("updated")
+    if should_fetch_seb(mode, last_seb):
+        SB = run_seb()
+        src["seb"] = {"status": SB.get("status"), "mode": SB.get("mode"), "n": len(SB.get("reports") or []), **({"error": SB["error"]} if SB.get("error") else {})}
+        if dump("seb.json", SB): changed.append("seb.json")
+        status["last_seb_run"] = NOW_ISO
     # fixing BCE (14:15 CET): nei run intraday, se manca il fixing di oggi, riscarica solo i cambi di riferimento
     E0 = load("ecb.json", {}); lastx = (((E0.get("series") or {}).get("EXR/D.USD.EUR.SP00.A") or {}).get("last") or {}).get("p")
     if mode != "full" and E0 and NOW.weekday() < 5 and NOW.hour * 60 + NOW.minute >= 13 * 60 + 20 and (lastx or "") < NOW.date().isoformat():
