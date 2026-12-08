@@ -2,8 +2,8 @@
  "sources": {
   "cnbc": {
    "status": "ok",
-   "n": 28,
-   "last_quote": "2026-12-07T23:33:01Z"
+   "n": 24,
+   "last_quote": "2026-12-08T07:18:17Z"
   },
   "statements_fed": {
    "status": "ok",
@@ -55,11 +55,11 @@
   },
   "market_estr": {
    "status": "ok",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
   },
   "market_ecb_dfr": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_ecb_fwd_3m": {
    "status": "ok",
@@ -122,8 +122,10 @@
    "last": "2026-12-01"
   },
   "ecb_mirror": {
-   "status": "ok",
-   "errors": []
+   "status": "error",
+   "errors": [
+    "EXR/D.GBP.EUR.SP00.A"
+   ]
   },
   "seb": {
    "status": "ok",
@@ -131,18 +133,18 @@
    "n": 7
   }
  },
- "last_slow_run": "2026-12-07T23:33:02Z",
+ "last_slow_run": "2026-12-08T07:18:17Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-07T23:33:02Z",
- "last_mode": "intraday",
+ "last_run": "2026-12-08T07:18:17Z",
+ "last_mode": "full",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
   "fed-path.json",
-  "ecb.json",
+  "seb.json",
   "market.json",
   "ecb.json"
  ],
- "last_data_change": "2026-12-07T23:33:02Z",
- "last_seb_run": "2026-12-07T10:04:59Z"
+ "last_data_change": "2026-12-08T07:18:17Z",
+ "last_seb_run": "2026-12-08T07:18:17Z"
 }
