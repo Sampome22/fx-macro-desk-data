@@ -5,7 +5,7 @@
  "source": "SEB Macro & FICC Research, API pubblica research.sebgroup.com/mapi/v2/reports",
  "url": "https://research.sebgroup.com/macro-ficc",
  "note": "Opinione di banca, non dato ufficiale, fuori dal punteggio. Gli estratti sono citazioni letterali del testo pubblicato da SEB; nessuna sintesi nostra.",
- "fetched": "2026-12-08T07:18:17Z",
+ "fetched": "2026-12-09T06:11:28Z",
  "status": "ok",
  "error": null,
  "reports": [
@@ -150,5 +150,5 @@
    "has_attachment": true
   }
  ],
- "updated": "2026-12-08T07:18:17Z"
+ "updated": "2026-12-09T06:11:28Z"
 }
