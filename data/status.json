@@ -1,9 +1,9 @@
 {
  "sources": {
   "cnbc": {
-   "status": "ok",
-   "n": 25,
-   "last_quote": "2026-12-09T06:11:22Z"
+   "status": "error",
+   "error": "'>=' not supported between instances of 'NoneType' and 'str'",
+   "failed_at": "2026-12-09T06:29:46Z"
   },
   "statements_fed": {
    "status": "ok",
@@ -135,16 +135,13 @@
  },
  "last_slow_run": "2026-12-09T06:11:28Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-09T06:11:28Z",
- "last_mode": "full",
+ "last_run": "2026-12-09T06:29:46Z",
+ "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "fed-path.json",
-  "seb.json",
-  "market.json",
-  "ecb.json"
+  "fed-path.json"
  ],
- "last_data_change": "2026-12-09T06:11:28Z",
+ "last_data_change": "2026-12-09T06:29:46Z",
  "last_seb_run": "2026-12-09T06:11:28Z"
 }
