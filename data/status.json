@@ -3,11 +3,11 @@
   "cnbc": {
    "status": "error",
    "error": "'>=' not supported between instances of 'NoneType' and 'str'",
-   "failed_at": "2026-12-09T06:29:46Z"
+   "failed_at": "2026-12-09T19:55:02Z"
   },
   "statements_fed": {
    "status": "ok",
-   "latest": "2026-10-28"
+   "latest": "2026-12-09"
   },
   "statements_ecb": {
    "status": "ok",
@@ -19,43 +19,43 @@
   },
   "market_gilt_10y": {
    "status": "ok",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
   },
   "market_gilt_5y": {
    "status": "ok",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
   },
   "market_sonia": {
    "status": "ok",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
   },
   "market_bank_rate": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_gilt_2y": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_boe_ois_fwd_3m": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_boe_ois_fwd_6m": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_boe_ois_fwd_9m": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_boe_ois_fwd_12m": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_estr": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_ecb_dfr": {
    "status": "ok",
@@ -63,19 +63,19 @@
   },
   "market_ecb_fwd_3m": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_ecb_fwd_6m": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_ecb_fwd_9m": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_ecb_fwd_12m": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_us_tips10": {
    "status": "ok",
@@ -95,19 +95,19 @@
   },
   "market_vix": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_brent": {
    "status": "ok",
-   "last": "2026-12-01"
+   "last": "2026-12-08"
   },
   "market_wti": {
    "status": "ok",
-   "last": "2026-12-01"
+   "last": "2026-12-08"
   },
   "market_henry_hub": {
    "status": "ok",
-   "last": "2026-12-01"
+   "last": "2026-12-08"
   },
   "market_gas_eu_monthly": {
    "status": "ok",
@@ -122,10 +122,8 @@
    "last": "2026-12-01"
   },
   "ecb_mirror": {
-   "status": "error",
-   "errors": [
-    "EST/B.EU000A2X2A25.WT"
-   ]
+   "status": "ok",
+   "errors": []
   },
   "seb": {
    "status": "ok",
@@ -133,15 +131,19 @@
    "n": 7
   }
  },
- "last_slow_run": "2026-12-09T06:11:28Z",
+ "last_slow_run": "2026-12-09T19:55:02Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-09T06:29:46Z",
+ "last_run": "2026-12-09T19:55:02Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "fed-path.json"
+  "fed-path.json",
+  "statements.json",
+  "ecb.json",
+  "market.json",
+  "ecb.json"
  ],
- "last_data_change": "2026-12-09T06:29:46Z",
+ "last_data_change": "2026-12-09T19:55:02Z",
  "last_seb_run": "2026-12-09T06:11:28Z"
 }
