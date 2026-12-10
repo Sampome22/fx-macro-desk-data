@@ -3,7 +3,7 @@
   "cnbc": {
    "status": "error",
    "error": "'>=' not supported between instances of 'NoneType' and 'str'",
-   "failed_at": "2026-12-09T19:55:02Z"
+   "failed_at": "2026-12-10T08:43:07Z"
   },
   "statements_fed": {
    "status": "ok",
@@ -55,11 +55,11 @@
   },
   "market_estr": {
    "status": "ok",
-   "last": "2026-12-08"
+   "last": "2026-12-09"
   },
   "market_ecb_dfr": {
    "status": "ok",
-   "last": "2026-12-09"
+   "last": "2026-12-10"
   },
   "market_ecb_fwd_3m": {
    "status": "ok",
@@ -79,19 +79,19 @@
   },
   "market_us_tips10": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_us_tips5": {
    "status": "ok",
-   "last": "2026-12-07"
+   "last": "2026-12-08"
   },
   "market_us_bei10": {
    "status": "ok",
-   "last": "2026-12-08"
+   "last": "2026-12-09"
   },
   "market_us_bei5": {
    "status": "ok",
-   "last": "2026-12-08"
+   "last": "2026-12-09"
   },
   "market_vix": {
    "status": "ok",
@@ -131,19 +131,18 @@
    "n": 7
   }
  },
- "last_slow_run": "2026-12-09T19:55:02Z",
+ "last_slow_run": "2026-12-10T08:43:07Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-09T19:55:02Z",
+ "last_run": "2026-12-10T08:43:07Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
   "fed-path.json",
-  "statements.json",
-  "ecb.json",
+  "seb.json",
   "market.json",
   "ecb.json"
  ],
- "last_data_change": "2026-12-09T19:55:02Z",
- "last_seb_run": "2026-12-09T06:11:28Z"
+ "last_data_change": "2026-12-10T08:43:07Z",
+ "last_seb_run": "2026-12-10T08:43:07Z"
 }
