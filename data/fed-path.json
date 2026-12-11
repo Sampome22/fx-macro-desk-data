@@ -1,6 +1,6 @@
 {
  "schema": "fxdesk.fed-path/1",
- "updated": "2026-12-11T02:18:57Z",
+ "updated": "2026-12-11T11:11:20Z",
  "source": "Future Fed Funds 30 giorni via CNBC (proxy, ritardato); tasso implicito = 100 − prezzo",
  "kind": "proxy",
  "hz_note": "hz = [3m, 6m, 9m (media 6m-12m, come nella pagina), 12m]: media implicita del mese a +n mesi; giorno = ultima istantanea della seduta (data di New York)",
@@ -100,6 +100,30 @@
     "2027-12": 4.6
    },
    "ts": "2026-12-11T00:22:30Z"
+  },
+  "2026-12-11": {
+   "hz": [
+    4.39,
+    4.62,
+    4.6025,
+    4.585
+   ],
+   "R": {
+    "2026-12": 4.065,
+    "2027-01": 4.165,
+    "2027-02": 4.32,
+    "2027-03": 4.39,
+    "2027-04": 4.48,
+    "2027-05": 4.56,
+    "2027-06": 4.62,
+    "2027-07": 4.65,
+    "2027-08": 4.67,
+    "2027-09": 4.665,
+    "2027-10": 4.665,
+    "2027-11": 4.63,
+    "2027-12": 4.585
+   },
+   "ts": "2026-12-11T10:38:23Z"
   }
  },
  "intraday": [
