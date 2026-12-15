@@ -228,6 +228,34 @@ def run_g8():
         st["g8_" + k] = {"status": out[k]["status"], "last": (out[k].get("last") or {}).get("p"), **({"error": out[k]["error"]} if out[k].get("error") else {})}
     return {"schema": "fxdesk.g8/1", "updated": F.NOW_ISO, "unavailable": UNAVAILABLE, "series": out}, st
 
+# ---- storici giornalieri CNBC (proxy) letti dal server: la pagina non deve fare 15 richieste dal browser (CORS/limiti)
+CNBC_HASH = "9e1670c29a10707c417a1efd327d4b2b1d456b77f1426e7e84fb7d399416bb6b"
+HIST_SYMS = ["EUR=", "GBP=", "JPY=", "CHF=", "CAD=", "AUD=", "NZD=", "CH2Y-CH", "CH10Y-CH", "AU2Y-AU", "AU10Y-AU", "NZ2Y-NZ", "NZ10Y-NZ", "@CL.1", "@HG.1"]
+def _cnbc_hist(sym):
+    import urllib.parse
+    v = urllib.parse.quote(json.dumps({"symbol": sym, "timeRange": "1Y"})); e = urllib.parse.quote(json.dumps({"persistedQuery": {"version": 1, "sha256Hash": CNBC_HASH}}))
+    d = json.loads(F.get(f"https://webql-redesign.cnbcfm.com/graphql?operationName=getQuoteChartData&variables={v}&extensions={e}", headers={"Origin": "https://www.cnbc.com", "Referer": "https://www.cnbc.com/"}, tries=2))
+    bars = ((d.get("data") or {}).get("chartData") or {}).get("priceBars") or []
+    out = {}
+    for b in bars:
+        try: out[f"{b['tradeTime'][:4]}-{b['tradeTime'][4:6]}-{b['tradeTime'][6:8]}"] = float(str(b["close"]).replace("%", "").replace(",", ""))
+        except (KeyError, ValueError, TypeError): pass
+    if not out: raise RuntimeError(f"CNBC storico vuoto per {sym}")
+    return out
+
+def run_hist():
+    old = (F.load("hist.json", {}) or {}).get("series", {}); ser, st = {}, {}
+    cut = F.days_ago(400)
+    for s in HIST_SYMS:
+        try:
+            m = {p: v for p, v in (old.get(s) or [])}; m.update(_cnbc_hist(s))
+            ser[s] = [[p, m[p]] for p in sorted(m) if p >= cut]; st[s] = "ok"
+        except Exception as e:
+            ser[s] = old.get(s) or []; st[s] = f"errore: {str(e)[:120]}"
+        time.sleep(0.5)
+    bad = {k: v for k, v in st.items() if v != "ok"}
+    return {"schema": "fxdesk.hist/1", "updated": F.NOW_ISO, "kind": "proxy", "source": "CNBC getQuoteChartData (storico giornaliero 1 anno, non ufficiale, ritardato)", "format": "[data, chiusura]", "status": st, "series": ser}, {"cnbc_hist": {"status": "ok" if len(bad) < len(HIST_SYMS) else "error", **({"missing": sorted(bad)} if bad else {})}}
+
 if __name__ == "__main__":
     G, st = run_g8()
     print(json.dumps({k: v for k, v in st.items() if v["status"] != "ok"}, indent=1))

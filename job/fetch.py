@@ -662,7 +662,11 @@ def main():
             import g8 as G8
             G, st = G8.run_g8(); src.update(st)
             if dump("g8.json", G, True): changed.append("g8.json")
-        for n, fn in (("market", market), ("ecb_mirror", ecbm), ("cftc", cftc), ("g8", g8)): stage(src, n, fn)
+        def hist():
+            import g8 as G8
+            H, st = G8.run_hist(); src.update(st)
+            if dump("hist.json", H, True): changed.append("hist.json")
+        for n, fn in (("market", market), ("ecb_mirror", ecbm), ("cftc", cftc), ("g8", g8), ("hist", hist)): stage(src, n, fn)
         status["last_slow_run"] = NOW_ISO
     if mode == "full": status["last_full_run"] = NOW_ISO
     status.update({"schema": "fxdesk.status/1", "last_run": NOW_ISO, "last_mode": mode, "sources": src, "changed_last_run": changed})
