@@ -1,6 +1,6 @@
 {
  "schema": "fxdesk.score-history/1",
- "updated": "2026-12-11T11:15:08Z",
+ "updated": "2026-12-15T11:13:26Z",
  "note": "Un record per seduta (data di New York), calcolato dalla pagina pubblicata con le regole predefinite (RULE_DEFAULT, rules fxdesk:rules:v5).",
  "days": [
   {
@@ -1939,6 +1939,395 @@
          "pos_pct": 5.4,
          "hi": 1.3867,
          "lo": 1.2898
+        }
+       }
+      ]
+     }
+    }
+   },
+   "page": "https://fx-macro-desk-6f0f09ed.deed.page/?job=1#quadro",
+   "page_errors": []
+  },
+  {
+   "date": "2026-12-15",
+   "ts": "2026-12-15T11:13:32.470Z",
+   "source": "github-actions",
+   "rules": "fxdesk:rules:v5",
+   "pairs": {
+    "EURUSD": {
+     "macro": {
+      "score": -0.375,
+      "dir": -1,
+      "rates_share": 0.5,
+      "rates_cap": 0.5,
+      "factors": [
+       {
+        "key": "mon",
+        "w": 1.5,
+        "w_eff": 1.5,
+        "dir": 0,
+        "contrib": 0,
+        "value": -1,
+        "unit": "pb",
+        "thr": 10,
+        "as_of": "2026-12-11",
+        "inputs": {
+         "spread2y_bp": 177,
+         "d20_bp": -1,
+         "kind": "off"
+        }
+       },
+       {
+        "key": "prl",
+        "w": 1,
+        "w_eff": 1,
+        "dir": 0,
+        "contrib": 0,
+        "value": -16.447,
+        "unit": "pb",
+        "thr": 25,
+        "as_of": "2026-12-11",
+        "inputs": {
+         "fed_priced_bp": 39.5,
+         "foreign_priced_bp": 55.9,
+         "diff_bp": -16.4
+        }
+       },
+       {
+        "key": "pcc",
+        "w": 1.5,
+        "w_eff": 1.5,
+        "dir": -1,
+        "contrib": -0.187,
+        "value": 32.458,
+        "unit": "pb",
+        "thr": 10,
+        "as_of": "2026-12-11",
+        "inputs": {
+         "w1_bp": 4.5,
+         "m1_bp": 32.5,
+         "used": "1m",
+         "fed_change_source": "1 sett.: future, istantanea del job del 10/12/2026; 1 mese: proxy Treasury 1 anno (OFR)"
+        }
+       },
+       {
+        "key": "real",
+        "w": 0,
+        "w_eff": 0,
+        "dir": -1,
+        "contrib": 0,
+        "value": 127.19,
+        "unit": "pb",
+        "thr": 50,
+        "as_of": null,
+        "inputs": {
+         "realx_diff_bp": 127.2,
+         "us_tips10_pct": 2.79
+        }
+       },
+       {
+        "key": "risk",
+        "w": 1.5,
+        "w_eff": 1.5,
+        "dir": 0,
+        "contrib": 0,
+        "value": null,
+        "unit": "",
+        "thr": null,
+        "as_of": null,
+        "inputs": {
+         "regime": "neutro",
+         "vix": 23.25,
+         "move": 92.36
+        }
+       },
+       {
+        "key": "nrg",
+        "w": 1,
+        "w_eff": 1,
+        "dir": -1,
+        "contrib": -0.125,
+        "value": 12.422,
+        "unit": "%",
+        "thr": 10,
+        "as_of": "2026-12-08",
+        "inputs": {
+         "brent": 101.36,
+         "d20_pct": 12.42
+        }
+       },
+       {
+        "key": "fisc",
+        "w": 1,
+        "w_eff": 1,
+        "dir": 0,
+        "contrib": 0,
+        "value": -8.74,
+        "unit": "pb",
+        "thr": 15,
+        "as_of": "2026-12-15",
+        "inputs": {
+         "btp_bund_bp": 101.6,
+         "d20_bp": -8.7
+        }
+       },
+       {
+        "key": "surp",
+        "w": 0.5,
+        "w_eff": 0.5,
+        "dir": -1,
+        "contrib": -0.062,
+        "value": -0.56,
+        "unit": "z",
+        "thr": 0.5,
+        "as_of": null,
+        "inputs": {
+         "diff_z": -0.56
+        }
+       }
+      ]
+     },
+     "market": {
+      "score": -0.333,
+      "dir": -1,
+      "crowding": "⚠ rischio di ricopertura: speculatori molto corti EUR (z -1,53)",
+      "factors": [
+       {
+        "key": "pos",
+        "w": 1,
+        "w_eff": 1,
+        "dir": 1,
+        "contrib": 0.333,
+        "value": -1.531,
+        "unit": "z",
+        "thr": 1.5,
+        "as_of": "2026-12-08",
+        "inputs": {
+         "z3": -1.53,
+         "p3": 6,
+         "net": -82516
+        }
+       },
+       {
+        "key": "trend",
+        "w": 1,
+        "w_eff": 1,
+        "dir": -1,
+        "contrib": -0.333,
+        "value": -6.008,
+        "unit": "%",
+        "thr": null,
+        "as_of": "2026-12-15",
+        "inputs": {
+         "px": 1.074,
+         "ma50": 1.10492,
+         "ma200": 1.14265
+        }
+       },
+       {
+        "key": "r52",
+        "w": 1,
+        "w_eff": 1,
+        "dir": -1,
+        "contrib": -0.333,
+        "value": 1.327,
+        "unit": "%",
+        "thr": 20,
+        "as_of": "2026-12-15",
+        "inputs": {
+         "pos_pct": 1.3,
+         "hi": 1.2078,
+         "lo": 1.0722
+        }
+       }
+      ]
+     }
+    },
+    "GBPUSD": {
+     "macro": {
+      "score": -0.134,
+      "dir": 0,
+      "rates_share": 0.5,
+      "rates_cap": 0.5,
+      "factors": [
+       {
+        "key": "mon",
+        "w": 1.5,
+        "w_eff": 1.313,
+        "dir": 0,
+        "contrib": 0,
+        "value": 6.121,
+        "unit": "pb",
+        "thr": 10,
+        "as_of": "2026-12-11",
+        "inputs": {
+         "spread2y_bp": 18.2,
+         "d20_bp": 6.1,
+         "kind": "off"
+        }
+       },
+       {
+        "key": "prl",
+        "w": 1,
+        "w_eff": 0.875,
+        "dir": 1,
+        "contrib": 0.125,
+        "value": -29.501,
+        "unit": "pb",
+        "thr": 25,
+        "as_of": "2026-12-11",
+        "inputs": {
+         "fed_priced_bp": 39.5,
+         "foreign_priced_bp": 69,
+         "diff_bp": -29.5
+        }
+       },
+       {
+        "key": "pcc",
+        "w": 1.5,
+        "w_eff": 1.313,
+        "dir": -1,
+        "contrib": -0.187,
+        "value": 40.362,
+        "unit": "pb",
+        "thr": 10,
+        "as_of": "2026-12-11",
+        "inputs": {
+         "w1_bp": 11.8,
+         "m1_bp": 40.4,
+         "used": "1m",
+         "fed_change_source": "1 sett.: future, istantanea del job del 10/12/2026; 1 mese: proxy Treasury 1 anno (OFR)"
+        }
+       },
+       {
+        "key": "real",
+        "w": 0,
+        "w_eff": 0,
+        "dir": 0,
+        "contrib": 0,
+        "value": 9.364,
+        "unit": "pb",
+        "thr": 50,
+        "as_of": null,
+        "inputs": {
+         "realx_diff_bp": 9.4,
+         "us_tips10_pct": 2.79
+        }
+       },
+       {
+        "key": "risk",
+        "w": 1.5,
+        "w_eff": 1.5,
+        "dir": 0,
+        "contrib": 0,
+        "value": null,
+        "unit": "",
+        "thr": null,
+        "as_of": null,
+        "inputs": {
+         "regime": "neutro",
+         "vix": 23.25,
+         "move": 92.36
+        }
+       },
+       {
+        "key": "nrg",
+        "w": 0.5,
+        "w_eff": 0.5,
+        "dir": -1,
+        "contrib": -0.071,
+        "value": 12.422,
+        "unit": "%",
+        "thr": 10,
+        "as_of": "2026-12-08",
+        "inputs": {
+         "brent": 101.36,
+         "d20_pct": 12.42
+        }
+       },
+       {
+        "key": "fisc",
+        "w": 1,
+        "w_eff": 1,
+        "dir": 0,
+        "contrib": 0,
+        "value": -6.65,
+        "unit": "pb",
+        "thr": 15,
+        "as_of": "2026-12-10",
+        "inputs": {
+         "gilt_ust10_bp": 14.4,
+         "d20_bp": -6.6,
+         "gbpusd_d20_pip": -253
+        }
+       },
+       {
+        "key": "surp",
+        "w": 0.5,
+        "w_eff": 0.5,
+        "dir": 0,
+        "contrib": 0,
+        "value": 0.443,
+        "unit": "z",
+        "thr": 0.5,
+        "as_of": null,
+        "inputs": {
+         "diff_z": 0.44
+        }
+       }
+      ]
+     },
+     "market": {
+      "score": -0.667,
+      "dir": -1,
+      "crowding": null,
+      "factors": [
+       {
+        "key": "pos",
+        "w": 1,
+        "w_eff": 1,
+        "dir": 0,
+        "contrib": 0,
+        "value": -0.139,
+        "unit": "z",
+        "thr": 1.5,
+        "as_of": "2026-12-08",
+        "inputs": {
+         "z3": -0.14,
+         "p3": 47,
+         "net": -10735
+        }
+       },
+       {
+        "key": "trend",
+        "w": 1,
+        "w_eff": 1,
+        "dir": -1,
+        "contrib": -0.333,
+        "value": -3.972,
+        "unit": "%",
+        "thr": null,
+        "as_of": "2026-12-15",
+        "inputs": {
+         "px": 1.2828,
+         "ma50": 1.31965,
+         "ma200": 1.33586
+        }
+       },
+       {
+        "key": "r52",
+        "w": 1,
+        "w_eff": 1,
+        "dir": -1,
+        "contrib": -0.333,
+        "value": 1.142,
+        "unit": "%",
+        "thr": 20,
+        "as_of": "2026-12-15",
+        "inputs": {
+         "pos_pct": 1.1,
+         "hi": 1.3867,
+         "lo": 1.2816
         }
        }
       ]
