@@ -2,11 +2,9 @@
  "sources": {
   "cnbc": {
    "status": "ok",
-   "n": 44,
-   "last_quote": "2026-12-15T13:32:00Z",
-   "missing": [
-    ".MOVE"
-   ]
+   "n": 45,
+   "last_quote": "2026-12-15T14:02:00Z",
+   "missing": []
   },
   "statements_fed": {
    "status": "ok",
@@ -283,7 +281,7 @@
  },
  "last_slow_run": "2026-12-15T11:08:52Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-15T13:32:01Z",
+ "last_run": "2026-12-15T14:02:00Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
@@ -291,7 +289,7 @@
   "fed-path.json",
   "ecb.json"
  ],
- "last_data_change": "2026-12-15T13:32:01Z",
+ "last_data_change": "2026-12-15T14:02:00Z",
  "last_seb_run": "2026-12-15T11:08:52Z",
  "last_full_run": "2026-12-15T11:08:52Z"
 }
