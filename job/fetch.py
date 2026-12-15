@@ -362,6 +362,9 @@ def cnbc_quotes():
         except ValueError: continue
         try: t = dt.datetime.strptime(q["last_time"], "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(dt.timezone.utc)
         except Exception: continue
+        # CNBC a volte restituisce per i future un last_time con data sbagliata (anche nel futuro, es. 15/12 23:46 visto il 15/12 alle 00:27 UTC):
+        # un orario nel futuro non è una quotazione reale, si usa l'ora del job.
+        if t > NOW + dt.timedelta(minutes=5): t = NOW
         out[q["symbol"]] = {"v": v, "t": t.replace(microsecond=0).isoformat().replace("+00:00", "Z"), "name": q.get("name", "")}
     if not out: raise RuntimeError("CNBC: nessuna quotazione")
     return out
@@ -380,9 +383,48 @@ def ym_add(ym, n):
     while m > 12: m -= 12; y += 1
     return f"{y}-{m:02d}"
 
+def _iso(t): return t.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+def _later_by(a, b, hours):
+    try: return dt.datetime.fromisoformat(a.replace("Z", "+00:00")) - dt.datetime.fromisoformat(b.replace("Z", "+00:00")) > dt.timedelta(hours=hours)
+    except Exception: return False
+
+def sanitize_times(I, C, FP):
+    """Pulisce orari impossibili già salvati (v6.2): quotazioni nel futuro o fuori ordine, chiusure con data diversa da quella dell'orario,
+    chiusure dei future Fed nei fine settimana, ts delle istantanee Fed che non cadono nella seduta indicata. Restituisce anche il numero di correzioni."""
+    lim = _iso(NOW + dt.timedelta(minutes=5)); n = 0
+    def ny_date(ts):
+        try: return dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(NY).date().isoformat()
+        except Exception: return None
+    def monotonic(arr, key):
+        # scarta i punti il cui orario supera di oltre 6 ore quello di un punto salvato dopo (segno di orario errato)
+        out, mn = [], None
+        for a in reversed(arr):
+            k = key(a)
+            if k > lim or (mn is not None and _later_by(k, mn, 6)): continue
+            out.append(a); mn = k if mn is None else min(mn, k)
+        return list(reversed(out))
+    for s, arr in list((I.get("quotes") or {}).items()):
+        new = monotonic(arr, lambda a: a[0])
+        if len(new) != len(arr): n += len(arr) - len(new); I["quotes"][s] = new
+    for s, arr in list((C.get("closes") or {}).items()):
+        new = [c for c in arr if len(c) < 3 or (c[2] <= lim and ny_date(c[2]) == c[0])]
+        if s.startswith("@FF."): new = [c for c in new if dt.date.fromisoformat(c[0]).weekday() < 5]
+        if len(new) != len(arr): n += len(arr) - len(new); C["closes"][s] = new
+    for k, x in (FP.get("days") or {}).items():
+        ts = x.get("ts")
+        if isinstance(ts, str) and (ts > lim or ny_date(ts) != k):
+            x["ts_non_valido"] = ts; x["ts"] = None; n += 1
+    if FP.get("intraday"):
+        new = monotonic([x for x in FP["intraday"] if isinstance(x.get("ts"), str)], lambda x: x["ts"])
+        if len(new) != len(FP["intraday"]): n += len(FP["intraday"]) - len(new); FP["intraday"] = new
+    return I, C, FP, n
+
 def run_intraday():
     import urllib.parse  # noqa
     I = load("intraday.json", {"quotes": {}}); C = load("daily-closes.json", {"closes": {}}); FP = load("fed-path.json", {"days": {}, "intraday": []})
+    I, C, FP, _fixed = sanitize_times(I, C, FP)
+    if _fixed: log("orari corretti/scartati:", _fixed)
     st = {}
     try:
         q = cnbc_quotes()
@@ -415,6 +457,7 @@ def run_intraday():
             r9 = (r[6] + r[12]) / 2 if r[6] is not None and r[12] is not None else None
             hz = [r[3], r[6], round(r9, 4) if r9 is not None else None, r[12]]
             days = FP.get("days", {})
+            if ts > NOW_ISO: ts = NOW_ISO
             if all(v is not None for v in hz) and NOW.astimezone(NY).weekday() < 5:
                 days[today_ny] = {"hz": hz, "R": R, "ts": ts}
             intr = [x for x in FP.get("intraday", []) if isinstance(x.get("ts"), str) and x["ts"] >= cut]
