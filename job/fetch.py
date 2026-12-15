@@ -235,7 +235,7 @@ def run_ecb(only=None):
     return {"schema": "fxdesk.ecb/1", "updated": NOW_ISO, "source": "BCE Data Portal (data-api.ecb.europa.eu), serie identiche a quelle lette dalla pagina", "kind": "off", "series": out}
 
 # ------------------------------------------------------------------ CFTC legacy + TFF
-CFTC = {"eur": "099741", "gbp": "096742"}
+CFTC = {"eur": "099741", "gbp": "096742", "jpy": "097741", "chf": "092741", "cad": "090741", "aud": "232741", "nzd": "112741"}
 def run_cftc():
     old = load("cftc.json", {"markets": {}}); out = {"schema": "fxdesk.cftc/1", "updated": NOW_ISO, "source": "CFTC Commitments of Traders, Public Reporting (Socrata): legacy futures-only 6dca-aqww, TFF futures-only gpe5-46if", "url": "https://publicreporting.cftc.gov/", "kind": "off", "markets": {}, "status": {}}
     since = days_ago(int(5.3 * 365))
@@ -348,7 +348,9 @@ def run_statements():
     return {"schema": "fxdesk.statements/1", "updated": NOW_ISO, "banks": banks, "status": status}
 
 # ------------------------------------------------------------------ CNBC intraday (proxy) + percorso Fed
-CNBC_SYMS = ["US2Y", "US10Y", "DE2Y-DE", "DE10Y-DE", "UK2Y-GB", "UK10Y-GB", "GB1Y-GB", "US10YTIP", "IT10Y-IT", "FR10Y-FR", "EUR=", "GBP=", ".VIX", ".MOVE", "@LCO.1"] + [f"@FF.{i}" for i in range(1, 14)]
+CNBC_SYMS = ["US2Y", "US10Y", "DE2Y-DE", "DE10Y-DE", "UK2Y-GB", "UK10Y-GB", "GB1Y-GB", "US10YTIP", "IT10Y-IT", "FR10Y-FR", "EUR=", "GBP=", ".VIX", ".MOVE", "@LCO.1",
+             "JP2Y-JP", "JP10Y-JP", "CH2Y-CH", "CH10Y-CH", "CA2Y-CA", "CA10Y-CA", "AU2Y-AU", "AU10Y-AU", "NZ2Y-NZ", "NZ10Y-NZ",
+             "JPY=", "CHF=", "CAD=", "AUD=", "NZD=", "@CL.1", "@HG.1"] + [f"@FF.{i}" for i in range(1, 14)]
 MESI = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 def cnbc_quotes():
     url = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=" + urllib.parse.quote("|".join(CNBC_SYMS)) + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1"
@@ -396,9 +398,16 @@ def run_intraday():
             closes[s] = sorted(ca)
         I = {"schema": "fxdesk.intraday/1", "updated": NOW_ISO, "source": "CNBC quote feed (proxy di mercato, ritardato, non ufficiale)", "kind": "proxy", "keep_days": INTRADAY_DAYS, "format": "[ora UTC dell'ultima quotazione, valore]", "quotes": quotes}
         C = {"schema": "fxdesk.daily-closes/1", "updated": NOW_ISO, "source": "CNBC quote feed (proxy): ultima quotazione vista dal job per seduta (data di New York)", "kind": "proxy", "format": "[data NY, valore, ora UTC quotazione]", "closes": closes}
+        st["cnbc"] = {"status": "ok", "n": len(q), "last_quote": max(x["t"] for x in q.values()), "missing": sorted(set(CNBC_SYMS) - set(q))}
+    except Exception as e:
+        log("ERRORE CNBC", e); st["cnbc"] = {"status": "error", "error": str(e)[:300], "failed_at": NOW_ISO}
+        return I, C, FP, st
+    # percorso Fed: isolato dalle quotazioni (un future mancante non deve bloccare intraday/chiusure)
+    try:
         R = fed_R(q)
         if R:
-            ts = q.get("@FF.1", {}).get("t")
+            ff_ts = [q[s]["t"] for s in q if s.startswith("@FF.") and q[s].get("t")]
+            ts = (q.get("@FF.1") or {}).get("t") or (max(ff_ts) if ff_ts else NOW_ISO)
             today_ny = NOW.astimezone(NY).date().isoformat()
             # stessi orizzonti della pagina (v2/v3): media del mese tra 3/6/12 mesi, 9 mesi interpolato se manca il mese
             t0 = NOW.astimezone(ZoneInfo("Europe/Rome")).date().isoformat()[:7]
@@ -408,14 +417,14 @@ def run_intraday():
             days = FP.get("days", {})
             if all(v is not None for v in hz) and NOW.astimezone(NY).weekday() < 5:
                 days[today_ny] = {"hz": hz, "R": R, "ts": ts}
-            intr = [x for x in FP.get("intraday", []) if x["ts"] >= cut]
+            intr = [x for x in FP.get("intraday", []) if isinstance(x.get("ts"), str) and x["ts"] >= cut]
             if not intr or intr[-1]["ts"] != ts: intr.append({"ts": ts, "R": R})
             FP = {"schema": "fxdesk.fed-path/1", "updated": NOW_ISO, "source": "Future Fed Funds 30 giorni via CNBC (proxy, ritardato); tasso implicito = 100 − prezzo", "kind": "proxy",
                   "hz_note": "hz = [3m, 6m, 9m (media 6m-12m, come nella pagina), 12m]: media implicita del mese a +n mesi; giorno = ultima istantanea della seduta (data di New York)",
                   "days": dict(sorted(days.items())), "intraday": intr}
-        st["cnbc"] = {"status": "ok", "n": len(q), "last_quote": max(x["t"] for x in q.values())}
+        st["fed_path"] = {"status": "ok" if R else "error", **({} if R else {"error": "nessun future Fed Funds nella risposta CNBC"})}
     except Exception as e:
-        log("ERRORE CNBC", e); st["cnbc"] = {"status": "error", "error": str(e)[:300], "failed_at": NOW_ISO}
+        log("ERRORE percorso Fed", e); st["fed_path"] = {"status": "error", "error": str(e)[:300], "failed_at": NOW_ISO}
     return I, C, FP, st
 
 # ------------------------------------------------------------------ SEB Macro & FICC (opinione di banca, non dato ufficiale)
@@ -598,45 +607,70 @@ def should_fetch_seb(mode, last_iso):
     except Exception:
         return True
 
+def stage(src, name, fn):
+    """Esegue una fase isolata: un errore imprevisto viene registrato in status.json e il run prosegue."""
+    try:
+        fn(); src.pop("stage_" + name, None); return True
+    except Exception as e:
+        import traceback; traceback.print_exc()
+        log("ERRORE fase", name, e); src["stage_" + name] = {"status": "error", "error": f"{type(e).__name__}: {e}"[:300], "failed_at": NOW_ISO}
+        return False
+
 def main():
     mode = (sys.argv[1] if len(sys.argv) > 1 else "full").strip()
     status = load("status.json", {"sources": {}})
     src = status.get("sources", {}); changed = []
-    I, C, FP, st = run_intraday(); src.update(st)
-    for name, obj, compact in (("intraday.json", I, True), ("daily-closes.json", C, True), ("fed-path.json", FP, False)):
-        if obj.get("schema") and dump(name, obj, compact): changed.append(name)
-    S = run_statements()
-    src.update({f"statements_{k}": v for k, v in S["status"].items()})
-    if dump("statements.json", S): changed.append("statements.json")
-    last_seb = (load("seb.json", {}) or {}).get("fetched") or (load("seb.json", {}) or {}).get("updated")
-    if should_fetch_seb(mode, last_seb):
-        SB = run_seb()
-        src["seb"] = {"status": SB.get("status"), "mode": SB.get("mode"), "n": len(SB.get("reports") or []), **({"error": SB["error"]} if SB.get("error") else {})}
-        if dump("seb.json", SB): changed.append("seb.json")
-        status["last_seb_run"] = NOW_ISO
-    # fixing BCE (14:15 CET): nei run intraday, se manca il fixing di oggi, riscarica solo i cambi di riferimento
-    E0 = load("ecb.json", {}); lastx = (((E0.get("series") or {}).get("EXR/D.USD.EUR.SP00.A") or {}).get("last") or {}).get("p")
-    if mode != "full" and E0 and NOW.weekday() < 5 and NOW.hour * 60 + NOW.minute >= 13 * 60 + 20 and (lastx or "") < NOW.date().isoformat():
-        E = run_ecb("EXR/")
-        if dump("ecb.json", E, True): changed.append("ecb.json")
-    mk = load("market.json", {})
-    age_h = (NOW - dt.datetime.fromisoformat(mk["updated"].replace("Z", "+00:00"))).total_seconds() / 3600 if mk.get("updated") else 1e9
+    def intraday():
+        I, C, FP, st = run_intraday(); src.update(st)
+        for name, obj, compact in (("intraday.json", I, True), ("daily-closes.json", C, True), ("fed-path.json", FP, False)):
+            if obj.get("schema") and dump(name, obj, compact): changed.append(name)
+    stage(src, "intraday", intraday)
+    def statements():
+        S = run_statements()
+        src.update({f"statements_{k}": v for k, v in S["status"].items()})
+        if dump("statements.json", S): changed.append("statements.json")
+    stage(src, "statements", statements)
+    def seb():
+        last_seb = (load("seb.json", {}) or {}).get("fetched") or (load("seb.json", {}) or {}).get("updated")
+        if should_fetch_seb(mode, last_seb):
+            SB = run_seb()
+            src["seb"] = {"status": SB.get("status"), "mode": SB.get("mode"), "n": len(SB.get("reports") or []), **({"error": SB["error"]} if SB.get("error") else {})}
+            if dump("seb.json", SB): changed.append("seb.json")
+            status["last_seb_run"] = NOW_ISO
+    stage(src, "seb", seb)
+    def ecb_fix():
+        # fixing BCE (14:15 CET): nei run intraday, se manca il fixing di oggi, riscarica solo i cambi di riferimento
+        E0 = load("ecb.json", {}); lastx = (((E0.get("series") or {}).get("EXR/D.USD.EUR.SP00.A") or {}).get("last") or {}).get("p")
+        if mode != "full" and E0 and NOW.weekday() < 5 and NOW.hour * 60 + NOW.minute >= 13 * 60 + 20 and (lastx or "") < NOW.date().isoformat():
+            E = run_ecb("EXR/")
+            if dump("ecb.json", E, True): changed.append("ecb.json")
+    stage(src, "ecb_fix", ecb_fix)
     last_slow = status.get("last_slow_run")
     slow_age_h = (NOW - dt.datetime.fromisoformat(last_slow.replace("Z", "+00:00"))).total_seconds() / 3600 if last_slow else 1e9
     if mode == "full" or slow_age_h >= SLOW_MAX_H:
-        M = run_market()
-        for k, v in M["series"].items(): src["market_" + k] = {"status": v["status"], "last": (v.get("last") or {}).get("p"), **({"error": v["error"]} if v.get("error") else {})}
-        if dump("market.json", M, True): changed.append("market.json")
-        E = run_ecb(); src.update({"ecb_mirror": {"status": "ok" if all(v["status"] == "ok" for v in E["series"].values()) else "error", "errors": [k for k, v in E["series"].items() if v["status"] != "ok"]}})
-        if dump("ecb.json", E, True): changed.append("ecb.json")
-        CF = run_cftc(); src.update({f"cftc_{k}": v for k, v in CF["status"].items()})
-        if dump("cftc.json", CF, True): changed.append("cftc.json")
+        def market():
+            M = run_market()
+            for k, v in M["series"].items(): src["market_" + k] = {"status": v["status"], "last": (v.get("last") or {}).get("p"), **({"error": v["error"]} if v.get("error") else {})}
+            if dump("market.json", M, True): changed.append("market.json")
+        def ecbm():
+            E = run_ecb(); src.update({"ecb_mirror": {"status": "ok" if all(v["status"] == "ok" for v in E["series"].values()) else "error", "errors": [k for k, v in E["series"].items() if v["status"] != "ok"]}})
+            if dump("ecb.json", E, True): changed.append("ecb.json")
+        def cftc():
+            CF = run_cftc(); src.update({f"cftc_{k}": v for k, v in CF["status"].items()})
+            if dump("cftc.json", CF, True): changed.append("cftc.json")
+        def g8():
+            import g8 as G8
+            G, st = G8.run_g8(); src.update(st)
+            if dump("g8.json", G, True): changed.append("g8.json")
+        for n, fn in (("market", market), ("ecb_mirror", ecbm), ("cftc", cftc), ("g8", g8)): stage(src, n, fn)
         status["last_slow_run"] = NOW_ISO
+    if mode == "full": status["last_full_run"] = NOW_ISO
     status.update({"schema": "fxdesk.status/1", "last_run": NOW_ISO, "last_mode": mode, "sources": src, "changed_last_run": changed})
     if changed: status["last_data_change"] = NOW_ISO
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "status.json"), "w") as f: json.dump(status, f, ensure_ascii=False, indent=1)
-    log("modalità", mode, "file cambiati:", changed or "nessuno")
+    errs = sorted(k for k, v in src.items() if isinstance(v, dict) and v.get("status") == "error")
+    log("modalità", mode, "file cambiati:", changed or "nessuno", "| fonti in errore:", errs or "nessuna")
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as f: f.write(f"changed={'1' if changed else '0'}\n")
 
 if __name__ == "__main__":

@@ -4,6 +4,13 @@ Archivio dati della dashboard **FX Macro Desk** (https://fx-macro-desk-6f0f09ed.
 
 Un job GitHub Actions (`.github/workflows/update.yml`) scarica i dati da fonti ufficiali (BoE, BCE, FRED/St. Louis Fed, CFTC, siti Fed/BCE/BoE) e da un proxy di mercato etichettato (feed quotazioni CNBC), e li salva nella cartella `data/`. La pagina legge i file da `https://raw.githubusercontent.com/Sampome22/fx-macro-desk-data/main/data/<file>`.
 
+## Aggiornamento v6 (15/12/2026)
+- **8 major**: nuovo file `data/g8.json` (job/g8.py) con tassi ufficiali, rendimenti 2a/10a, CPI, disoccupazione e PIL di USD, EUR, GBP, JPY, CHF, CAD, AUD, NZD da fonti ufficiali gratuite: FRED (Fed/BLS/BEA/Treasury), BCE, Bundesbank, BoE, ONS, Eurostat, Ministero delle Finanze del Giappone, BNS/SNB data portal, Bank of Canada Valet, Statistics Canada, ABS, BIS (tassi BoJ/RBA/RBNZ). Ciò che non ha una fonte gratuita leggibile è elencato in `unavailable`.
+- **CFTC**: aggiunti JPY, CHF, CAD, AUD, NZD. **CNBC (proxy)**: aggiunti rendimenti JP/CH/CA/AU/NZ, cambi JPY/CHF/CAD/AUD/NZD, WTI e rame.
+- **Ciclo**: GitHub saltava quasi tutti i cron. Ora ogni run programmato esegue `job/loop.sh`: scarica ogni 30 minuti per ~5h30 e fa il run completo dopo le 21:45 UTC; i run successivi restano in coda e riprendono il ciclo.
+- **Fasi isolate**: un errore in una fase finisce in `status.json` come `stage_<nome>` senza bloccare le altre. Corretto il bug del percorso Fed (`'>=' not supported between NoneType and str`, dall'11/12).
+- `data/g8-score-history.json`: punteggio 8 major e 28 coppie per seduta (regole `fxdesk:g8:v1`), scritto dal run completo.
+
 ## Orari (lun-ven)
 | Run | UTC | Europe/Rome inverno (UTC+1) | Europe/Rome estate (UTC+2) |
 |---|---|---|---|
