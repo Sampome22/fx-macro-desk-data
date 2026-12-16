@@ -2,14 +2,9 @@
  "sources": {
   "cnbc": {
    "status": "ok",
-   "n": 41,
-   "last_quote": "2026-12-16T10:31:58Z",
-   "missing": [
-    ".MOVE",
-    "DE10Y-DE",
-    "JP10Y-JP",
-    "US10YTIP"
-   ]
+   "n": 45,
+   "last_quote": "2026-12-16T16:02:31Z",
+   "missing": []
   },
   "statements_fed": {
    "status": "ok",
@@ -25,43 +20,43 @@
   },
   "market_gilt_10y": {
    "status": "ok",
-   "last": "2026-12-11"
+   "last": "2026-12-14"
   },
   "market_gilt_5y": {
    "status": "ok",
-   "last": "2026-12-11"
+   "last": "2026-12-14"
   },
   "market_sonia": {
    "status": "ok",
-   "last": "2026-12-11"
+   "last": "2026-12-14"
   },
   "market_bank_rate": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_gilt_2y": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_boe_ois_fwd_3m": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_boe_ois_fwd_6m": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_boe_ois_fwd_9m": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_boe_ois_fwd_12m": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_estr": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_ecb_dfr": {
    "status": "ok",
@@ -69,19 +64,19 @@
   },
   "market_ecb_fwd_3m": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_ecb_fwd_6m": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_ecb_fwd_9m": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_ecb_fwd_12m": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_us_tips10": {
    "status": "ok",
@@ -101,7 +96,7 @@
   },
   "market_vix": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "market_brent": {
    "status": "ok",
@@ -141,11 +136,11 @@
   },
   "g8_rate_usd": {
    "status": "ok",
-   "last": "2026-12-15"
+   "last": "2026-12-16"
   },
   "g8_rate_usd_lo": {
    "status": "ok",
-   "last": "2026-12-15"
+   "last": "2026-12-16"
   },
   "g8_rate_eur": {
    "status": "ok",
@@ -153,7 +148,7 @@
   },
   "g8_rate_gbp": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "g8_rate_jpy": {
    "status": "ok",
@@ -165,7 +160,7 @@
   },
   "g8_rate_cad": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "g8_rate_aud": {
    "status": "ok",
@@ -185,19 +180,19 @@
   },
   "g8_y2_eur": {
    "status": "ok",
-   "last": "2026-12-15"
+   "last": "2026-12-16"
   },
   "g8_y10_eur": {
    "status": "ok",
-   "last": "2026-12-15"
+   "last": "2026-12-16"
   },
   "g8_y2_gbp": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "g8_y10_gbp": {
    "status": "ok",
-   "last": "2026-12-11"
+   "last": "2026-12-14"
   },
   "g8_y2_jpy": {
    "status": "ok",
@@ -209,11 +204,11 @@
   },
   "g8_y2_cad": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "g8_y10_cad": {
    "status": "ok",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "g8_cpi_usd": {
    "status": "ok",
@@ -225,7 +220,7 @@
   },
   "g8_cpi_gbp": {
    "status": "ok",
-   "last": "2026-10"
+   "last": "2026-11"
   },
   "g8_cpi_chf": {
    "status": "ok",
@@ -290,16 +285,21 @@
    ]
   }
  },
- "last_slow_run": "2026-12-16T05:00:10Z",
+ "last_slow_run": "2026-12-16T16:02:32Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-16T10:32:00Z",
+ "last_run": "2026-12-16T16:02:32Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "fed-path.json"
+  "fed-path.json",
+  "ecb.json",
+  "market.json",
+  "ecb.json",
+  "g8.json",
+  "hist.json"
  ],
- "last_data_change": "2026-12-16T10:32:00Z",
+ "last_data_change": "2026-12-16T16:02:32Z",
  "last_seb_run": "2026-12-16T06:02:01Z",
  "last_full_run": "2026-12-15T11:08:52Z"
 }
