@@ -1,6 +1,6 @@
 {
  "schema": "fxdesk.g8-score-history/1",
- "updated": "2026-12-15T11:13:26Z",
+ "updated": "2026-12-16T23:06:04Z",
  "note": "Un record per seduta (data di New York): punteggio macro delle 8 major e delle 28 coppie calcolato dalla pagina (regole fxdesk:g8:v1).",
  "days": [
   {
@@ -770,6 +770,841 @@
      "dspread20_bp": -1,
      "fx": 186.55065,
      "fx_chg20": -1.15
+    }
+   },
+   "source": "github-actions"
+  },
+  {
+   "date": "2026-12-16",
+   "ts": "2026-12-16T23:06:08.327Z",
+   "rules": "fxdesk:g8:v3",
+   "risk": "risk-off",
+   "ccy": {
+    "USD": {
+     "score": 0.641,
+     "coverage": 1,
+     "rate": 4.125,
+     "rate_kind": "off",
+     "factors": [
+      {
+       "key": "carry",
+       "w": 0.5,
+       "dir": 1,
+       "value": 1.25,
+       "as_of": "2026-12-16",
+       "kind": "off"
+      },
+      {
+       "key": "mom",
+       "w": 2.5,
+       "dir": 0.05,
+       "value": 1,
+       "as_of": "2026-12-14",
+       "kind": "off"
+      },
+      {
+       "key": "move",
+       "w": 1,
+       "dir": 1,
+       "value": 25,
+       "as_of": "2026-12-09",
+       "kind": "off"
+      },
+      {
+       "key": "bias",
+       "w": 1,
+       "dir": 1,
+       "value": null,
+       "as_of": "2026-12-09",
+       "kind": "static"
+      },
+      {
+       "key": "infl",
+       "w": 1,
+       "dir": 1,
+       "value": 1.68,
+       "as_of": "2026-11",
+       "kind": "off"
+      },
+      {
+       "key": "lab",
+       "w": 0.5,
+       "dir": 0,
+       "value": -0.3,
+       "as_of": "2026-11",
+       "kind": "off"
+      },
+      {
+       "key": "gdp",
+       "w": 0.5,
+       "dir": 1,
+       "value": 1.05,
+       "as_of": "2026-Q3",
+       "kind": "off"
+      },
+      {
+       "key": "risk",
+       "w": 1,
+       "dir": 1,
+       "value": 25.4,
+       "as_of": null,
+       "kind": "proxy"
+      }
+     ]
+    },
+    "EUR": {
+     "score": 0.344,
+     "coverage": 1,
+     "rate": 2.5,
+     "rate_kind": "off",
+     "factors": [
+      {
+       "key": "carry",
+       "w": 0.5,
+       "dir": 0,
+       "value": -0.375,
+       "as_of": "2026-12-16",
+       "kind": "off"
+      },
+      {
+       "key": "mom",
+       "w": 2.5,
+       "dir": -0.1,
+       "value": -2,
+       "as_of": "2026-12-16",
+       "kind": "off"
+      },
+      {
+       "key": "move",
+       "w": 1,
+       "dir": 1,
+       "value": 25,
+       "as_of": "2026-09-16",
+       "kind": "off"
+      },
+      {
+       "key": "bias",
+       "w": 1,
+       "dir": 1,
+       "value": null,
+       "as_of": "2026-10-29",
+       "kind": "static"
+      },
+      {
+       "key": "infl",
+       "w": 1,
+       "dir": 1,
+       "value": 1.7,
+       "as_of": "2026-11",
+       "kind": "off"
+      },
+      {
+       "key": "lab",
+       "w": 0.5,
+       "dir": 0,
+       "value": 0.2,
+       "as_of": "2026-10",
+       "kind": "off"
+      },
+      {
+       "key": "gdp",
+       "w": 0.5,
+       "dir": 0,
+       "value": 0.4,
+       "as_of": "2026-Q3",
+       "kind": "off"
+      },
+      {
+       "key": "risk",
+       "w": 1,
+       "dir": 0,
+       "value": 25.4,
+       "as_of": null,
+       "kind": "proxy"
+      }
+     ]
+    },
+    "GBP": {
+     "score": 0.184,
+     "coverage": 1,
+     "rate": 4,
+     "rate_kind": "off",
+     "factors": [
+      {
+       "key": "carry",
+       "w": 0.5,
+       "dir": 1,
+       "value": 1.125,
+       "as_of": "2026-12-15",
+       "kind": "off"
+      },
+      {
+       "key": "mom",
+       "w": 2.5,
+       "dir": -0.61,
+       "value": -12.213,
+       "as_of": "2026-12-15",
+       "kind": "off"
+      },
+      {
+       "key": "move",
+       "w": 1,
+       "dir": 1,
+       "value": 25,
+       "as_of": "2026-11-04",
+       "kind": "off"
+      },
+      {
+       "key": "bias",
+       "w": 1,
+       "dir": 0,
+       "value": null,
+       "as_of": "2026-11-04",
+       "kind": "static"
+      },
+      {
+       "key": "infl",
+       "w": 1,
+       "dir": 1,
+       "value": 1.6,
+       "as_of": "2026-11",
+       "kind": "off"
+      },
+      {
+       "key": "lab",
+       "w": 0.5,
+       "dir": 0,
+       "value": -0.2,
+       "as_of": "2026-09",
+       "kind": "off"
+      },
+      {
+       "key": "gdp",
+       "w": 0.5,
+       "dir": 1,
+       "value": 0.7,
+       "as_of": "2026-Q3",
+       "kind": "off"
+      },
+      {
+       "key": "risk",
+       "w": 1,
+       "dir": 0,
+       "value": 25.4,
+       "as_of": null,
+       "kind": "proxy"
+      }
+     ]
+    },
+    "JPY": {
+     "score": 0.513,
+     "coverage": 0.94,
+     "rate": 1.25,
+     "rate_kind": "off",
+     "factors": [
+      {
+       "key": "carry",
+       "w": 0.5,
+       "dir": -1,
+       "value": -1.625,
+       "as_of": "2026-12-10",
+       "kind": "off"
+      },
+      {
+       "key": "mom",
+       "w": 2.5,
+       "dir": 0.54,
+       "value": 10.9,
+       "as_of": "2026-12-15",
+       "kind": "off"
+      },
+      {
+       "key": "move",
+       "w": 1,
+       "dir": 1,
+       "value": 25,
+       "as_of": "2026-09-24",
+       "kind": "off"
+      },
+      {
+       "key": "bias",
+       "w": 1,
+       "dir": 1,
+       "value": null,
+       "as_of": "2026-10-30",
+       "kind": "static"
+      },
+      {
+       "key": "infl",
+       "w": 1,
+       "dir": 0,
+       "value": 0.3,
+       "as_of": "2026-10",
+       "kind": "static"
+      },
+      {
+       "key": "lab",
+       "w": 0.5,
+       "dir": 0,
+       "value": -0.1,
+       "as_of": "2026-10",
+       "kind": "static"
+      },
+      {
+       "key": "gdp",
+       "w": 0.5,
+       "dir": null,
+       "value": null,
+       "as_of": null,
+       "kind": null
+      },
+      {
+       "key": "risk",
+       "w": 1,
+       "dir": 1,
+       "value": 25.4,
+       "as_of": null,
+       "kind": "proxy"
+      }
+     ]
+    },
+    "CHF": {
+     "score": 0.113,
+     "coverage": 0.94,
+     "rate": 0,
+     "rate_kind": "off",
+     "factors": [
+      {
+       "key": "carry",
+       "w": 0.5,
+       "dir": -1,
+       "value": -2.875,
+       "as_of": "2026-12-11",
+       "kind": "off"
+      },
+      {
+       "key": "mom",
+       "w": 2.5,
+       "dir": 0.14,
+       "value": 2.82,
+       "as_of": "2026-12-16",
+       "kind": "proxy"
+      },
+      {
+       "key": "move",
+       "w": 1,
+       "dir": 0,
+       "value": -25,
+       "as_of": "2025-06-20",
+       "kind": "off"
+      },
+      {
+       "key": "bias",
+       "w": 1,
+       "dir": 0,
+       "value": null,
+       "as_of": "2026-12-10",
+       "kind": "static"
+      },
+      {
+       "key": "infl",
+       "w": 1,
+       "dir": 0,
+       "value": 0.4,
+       "as_of": "2026-11",
+       "kind": "static"
+      },
+      {
+       "key": "lab",
+       "w": 0.5,
+       "dir": 0,
+       "value": 0.035,
+       "as_of": "2026-11",
+       "kind": "static"
+      },
+      {
+       "key": "gdp",
+       "w": 0.5,
+       "dir": null,
+       "value": null,
+       "as_of": null,
+       "kind": null
+      },
+      {
+       "key": "risk",
+       "w": 1,
+       "dir": 1,
+       "value": 25.4,
+       "as_of": null,
+       "kind": "proxy"
+      }
+     ]
+    },
+    "CAD": {
+     "score": 0,
+     "coverage": 1,
+     "rate": 2.75,
+     "rate_kind": "off",
+     "factors": [
+      {
+       "key": "carry",
+       "w": 0.5,
+       "dir": 0,
+       "value": -0.125,
+       "as_of": "2026-12-15",
+       "kind": "off"
+      },
+      {
+       "key": "mom",
+       "w": 2.5,
+       "dir": 0,
+       "value": 0,
+       "as_of": "2026-12-15",
+       "kind": "off"
+      },
+      {
+       "key": "move",
+       "w": 1,
+       "dir": 1,
+       "value": 25,
+       "as_of": "2026-12-09",
+       "kind": "off"
+      },
+      {
+       "key": "bias",
+       "w": 1,
+       "dir": 0,
+       "value": null,
+       "as_of": "2026-12-09",
+       "kind": "static"
+      },
+      {
+       "key": "infl",
+       "w": 1,
+       "dir": 0,
+       "value": 0.36,
+       "as_of": "2026-11",
+       "kind": "off"
+      },
+      {
+       "key": "lab",
+       "w": 0.5,
+       "dir": 0,
+       "value": -0.2,
+       "as_of": "2026-11",
+       "kind": "off"
+      },
+      {
+       "key": "gdp",
+       "w": 0.5,
+       "dir": 1,
+       "value": 0.54,
+       "as_of": "2026-Q3",
+       "kind": "off"
+      },
+      {
+       "key": "risk",
+       "w": 1,
+       "dir": -1,
+       "value": 25.4,
+       "as_of": null,
+       "kind": "proxy"
+      },
+      {
+       "key": "cmd",
+       "w": 0.5,
+       "dir": -1,
+       "value": -9.429,
+       "as_of": null,
+       "kind": "proxy"
+      }
+     ]
+    },
+    "AUD": {
+     "score": 0.035,
+     "coverage": 1,
+     "rate": 4.85,
+     "rate_kind": "off",
+     "factors": [
+      {
+       "key": "carry",
+       "w": 0.5,
+       "dir": 1,
+       "value": 1.975,
+       "as_of": "2026-12-03",
+       "kind": "off"
+      },
+      {
+       "key": "mom",
+       "w": 2.5,
+       "dir": -0.08,
+       "value": -1.6,
+       "as_of": "2026-12-16",
+       "kind": "proxy"
+      },
+      {
+       "key": "move",
+       "w": 1,
+       "dir": 1,
+       "value": 25,
+       "as_of": "2026-11-03",
+       "kind": "off"
+      },
+      {
+       "key": "bias",
+       "w": 1,
+       "dir": 0,
+       "value": null,
+       "as_of": "2026-12-08",
+       "kind": "static"
+      },
+      {
+       "key": "infl",
+       "w": 1,
+       "dir": 1,
+       "value": 2.4,
+       "as_of": "2026-10",
+       "kind": "off"
+      },
+      {
+       "key": "lab",
+       "w": 0.5,
+       "dir": -1,
+       "value": 0.363,
+       "as_of": "2026-10",
+       "kind": "off"
+      },
+      {
+       "key": "gdp",
+       "w": 0.5,
+       "dir": 0,
+       "value": 0.3,
+       "as_of": "2026-Q3",
+       "kind": "off"
+      },
+      {
+       "key": "risk",
+       "w": 1,
+       "dir": -1,
+       "value": 25.4,
+       "as_of": null,
+       "kind": "proxy"
+      },
+      {
+       "key": "cmd",
+       "w": 0.5,
+       "dir": -1,
+       "value": -11.477,
+       "as_of": null,
+       "kind": "proxy"
+      }
+     ]
+    },
+    "NZD": {
+     "score": 0.444,
+     "coverage": 0.53,
+     "rate": 3,
+     "rate_kind": "static",
+     "factors": [
+      {
+       "key": "carry",
+       "w": 0.5,
+       "dir": 0,
+       "value": 0.125,
+       "as_of": "2026-12-09",
+       "kind": "static"
+      },
+      {
+       "key": "mom",
+       "w": 2.5,
+       "dir": null,
+       "value": null,
+       "as_of": null,
+       "kind": null
+      },
+      {
+       "key": "move",
+       "w": 1,
+       "dir": 1,
+       "value": 25,
+       "as_of": "2026-12-09",
+       "kind": "static"
+      },
+      {
+       "key": "bias",
+       "w": 1,
+       "dir": 1,
+       "value": null,
+       "as_of": "2026-12-09",
+       "kind": "static"
+      },
+      {
+       "key": "infl",
+       "w": 1,
+       "dir": 1,
+       "value": 1.7,
+       "as_of": "2026-Q3",
+       "kind": "static"
+      },
+      {
+       "key": "lab",
+       "w": 0.5,
+       "dir": null,
+       "value": null,
+       "as_of": null,
+       "kind": null
+      },
+      {
+       "key": "gdp",
+       "w": 0.5,
+       "dir": null,
+       "value": null,
+       "as_of": null,
+       "kind": null
+      },
+      {
+       "key": "risk",
+       "w": 1,
+       "dir": -1,
+       "value": 25.4,
+       "as_of": null,
+       "kind": "proxy"
+      },
+      {
+       "key": "cmd",
+       "w": 0.5,
+       "dir": null,
+       "value": null,
+       "as_of": null,
+       "kind": "na"
+      }
+     ]
+    }
+   },
+   "pairs": {
+    "EURGBP": {
+     "div": 0.159,
+     "carry_bp": -150,
+     "spread2_bp": -156,
+     "dspread20_bp": 10,
+     "fx": 0.83875,
+     "fx_chg20": 0.26
+    },
+    "EURAUD": {
+     "div": 0.308,
+     "carry_bp": -235,
+     "spread2_bp": -157,
+     "dspread20_bp": -0.0,
+     "fx": 1.67356,
+     "fx_chg20": 1.72
+    },
+    "EURNZD": {
+     "div": -0.101,
+     "carry_bp": -50,
+     "spread2_bp": -94,
+     "dspread20_bp": null,
+     "fx": 2.00808,
+     "fx_chg20": 0.38
+    },
+    "EURUSD": {
+     "div": -0.297,
+     "carry_bp": -162,
+     "spread2_bp": -179,
+     "dspread20_bp": -3,
+     "fx": 1.0689,
+     "fx_chg20": -1.94
+    },
+    "EURCAD": {
+     "div": 0.344,
+     "carry_bp": -25,
+     "spread2_bp": -20,
+     "dspread20_bp": -2,
+     "fx": 1.54616,
+     "fx_chg20": -1.22
+    },
+    "EURCHF": {
+     "div": 0.23,
+     "carry_bp": 250,
+     "spread2_bp": 277,
+     "dspread20_bp": -5,
+     "fx": 0.93101,
+     "fx_chg20": 1.49
+    },
+    "EURJPY": {
+     "div": -0.17,
+     "carry_bp": 125,
+     "spread2_bp": 111,
+     "dspread20_bp": -13,
+     "fx": 173.20456,
+     "fx_chg20": -0.07
+    },
+    "GBPAUD": {
+     "div": 0.149,
+     "carry_bp": -85,
+     "spread2_bp": -0.0,
+     "dspread20_bp": -11,
+     "fx": 1.9953,
+     "fx_chg20": 1.46
+    },
+    "GBPNZD": {
+     "div": -0.26,
+     "carry_bp": 100,
+     "spread2_bp": 62,
+     "dspread20_bp": null,
+     "fx": 2.39414,
+     "fx_chg20": 0.11
+    },
+    "GBPUSD": {
+     "div": -0.456,
+     "carry_bp": -12,
+     "spread2_bp": -23,
+     "dspread20_bp": -13,
+     "fx": 1.2744,
+     "fx_chg20": -2.2
+    },
+    "GBPCAD": {
+     "div": 0.184,
+     "carry_bp": 125,
+     "spread2_bp": 136,
+     "dspread20_bp": -12,
+     "fx": 1.84342,
+     "fx_chg20": -1.48
+    },
+    "GBPCHF": {
+     "div": 0.071,
+     "carry_bp": 400,
+     "spread2_bp": 434,
+     "dspread20_bp": -15,
+     "fx": 1.11,
+     "fx_chg20": 1.23
+    },
+    "GBPJPY": {
+     "div": -0.329,
+     "carry_bp": 275,
+     "spread2_bp": 268,
+     "dspread20_bp": -23,
+     "fx": 206.50378,
+     "fx_chg20": -0.33
+    },
+    "AUDNZD": {
+     "div": -0.409,
+     "carry_bp": 185,
+     "spread2_bp": 63,
+     "dspread20_bp": null,
+     "fx": 1.19989,
+     "fx_chg20": -1.33
+    },
+    "AUDUSD": {
+     "div": -0.605,
+     "carry_bp": 72,
+     "spread2_bp": -22,
+     "dspread20_bp": -3,
+     "fx": 0.6387,
+     "fx_chg20": -3.61
+    },
+    "AUDCAD": {
+     "div": 0.035,
+     "carry_bp": 210,
+     "spread2_bp": 137,
+     "dspread20_bp": -2,
+     "fx": 0.92388,
+     "fx_chg20": -2.9
+    },
+    "AUDCHF": {
+     "div": -0.078,
+     "carry_bp": 485,
+     "spread2_bp": 434,
+     "dspread20_bp": -4,
+     "fx": 0.55631,
+     "fx_chg20": -0.23
+    },
+    "AUDJPY": {
+     "div": -0.478,
+     "carry_bp": 360,
+     "spread2_bp": 268,
+     "dspread20_bp": -12,
+     "fx": 103.49495,
+     "fx_chg20": -1.76
+    },
+    "NZDUSD": {
+     "div": -0.196,
+     "carry_bp": -112,
+     "spread2_bp": -85,
+     "dspread20_bp": null,
+     "fx": 0.5323,
+     "fx_chg20": -2.31
+    },
+    "NZDCAD": {
+     "div": 0.444,
+     "carry_bp": 25,
+     "spread2_bp": 74,
+     "dspread20_bp": null,
+     "fx": 0.76997,
+     "fx_chg20": -1.59
+    },
+    "NZDCHF": {
+     "div": 0.331,
+     "carry_bp": 300,
+     "spread2_bp": 371,
+     "dspread20_bp": null,
+     "fx": 0.46363,
+     "fx_chg20": 1.11
+    },
+    "NZDJPY": {
+     "div": -0.069,
+     "carry_bp": 175,
+     "spread2_bp": 205,
+     "dspread20_bp": null,
+     "fx": 86.25389,
+     "fx_chg20": -0.44
+    },
+    "USDCAD": {
+     "div": 0.641,
+     "carry_bp": 138,
+     "spread2_bp": 159,
+     "dspread20_bp": 1,
+     "fx": 1.4465,
+     "fx_chg20": 0.74
+    },
+    "USDCHF": {
+     "div": 0.527,
+     "carry_bp": 413,
+     "spread2_bp": 456,
+     "dspread20_bp": -2,
+     "fx": 0.871,
+     "fx_chg20": 3.51
+    },
+    "USDJPY": {
+     "div": 0.127,
+     "carry_bp": 288,
+     "spread2_bp": 290,
+     "dspread20_bp": -10,
+     "fx": 162.04,
+     "fx_chg20": 1.91
+    },
+    "CADCHF": {
+     "div": -0.113,
+     "carry_bp": 275,
+     "spread2_bp": 297,
+     "dspread20_bp": -3,
+     "fx": 0.60214,
+     "fx_chg20": 2.75
+    },
+    "CADJPY": {
+     "div": -0.513,
+     "carry_bp": 150,
+     "spread2_bp": 131,
+     "dspread20_bp": -11,
+     "fx": 112.02212,
+     "fx_chg20": 1.17
+    },
+    "CHFJPY": {
+     "div": -0.4,
+     "carry_bp": -125,
+     "spread2_bp": -166,
+     "dspread20_bp": -8,
+     "fx": 186.03904,
+     "fx_chg20": -1.54
     }
    },
    "source": "github-actions"
