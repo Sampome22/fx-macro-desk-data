@@ -3,7 +3,7 @@
   "cnbc": {
    "status": "ok",
    "n": 45,
-   "last_quote": "2026-12-21T18:32:00Z",
+   "last_quote": "2026-12-21T21:38:08Z",
    "missing": []
   },
   "statements_fed": {
@@ -79,49 +79,40 @@
    "last": "2026-12-18"
   },
   "market_us_tips10": {
-   "status": "error",
-   "last": "2026-12-17",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-18"
   },
   "market_us_tips5": {
-   "status": "error",
-   "last": "2026-12-17",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-18"
   },
   "market_us_bei10": {
-   "status": "error",
-   "last": "2026-12-17",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-18"
   },
   "market_us_bei5": {
-   "status": "error",
-   "last": "2026-12-17",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-18"
   },
   "market_vix": {
-   "status": "error",
-   "last": "2026-12-17",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-18"
   },
   "market_brent": {
-   "status": "error",
-   "last": "2026-12-15",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-15"
   },
   "market_wti": {
-   "status": "error",
-   "last": "2026-12-15",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-15"
   },
   "market_henry_hub": {
-   "status": "error",
-   "last": "2026-12-15",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-15"
   },
   "market_gas_eu_monthly": {
-   "status": "error",
-   "last": "2026-11-01",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-11-01"
   },
   "cftc_legacy": {
    "status": "ok",
@@ -144,13 +135,12 @@
    "status": "ok"
   },
   "g8_rate_usd": {
-   "status": "error",
-   "last": "2026-12-18",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-21"
   },
   "g8_rate_usd_lo": {
    "status": "ok",
-   "last": "2026-12-20"
+   "last": "2026-12-21"
   },
   "g8_rate_eur": {
    "status": "ok",
@@ -170,7 +160,7 @@
   },
   "g8_rate_cad": {
    "status": "ok",
-   "last": "2026-12-17"
+   "last": "2026-12-18"
   },
   "g8_rate_aud": {
    "status": "ok",
@@ -181,14 +171,12 @@
    "last": "2026-12-11"
   },
   "g8_y2_usd": {
-   "status": "error",
-   "last": "2026-12-16",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-18"
   },
   "g8_y10_usd": {
-   "status": "error",
-   "last": "2026-12-16",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-12-18"
   },
   "g8_y2_eur": {
    "status": "ok",
@@ -216,16 +204,15 @@
   },
   "g8_y2_cad": {
    "status": "ok",
-   "last": "2026-12-16"
+   "last": "2026-12-18"
   },
   "g8_y10_cad": {
    "status": "ok",
-   "last": "2026-12-16"
+   "last": "2026-12-18"
   },
   "g8_cpi_usd": {
-   "status": "error",
-   "last": "2026-11",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-11"
   },
   "g8_cpi_eur": {
    "status": "ok",
@@ -248,9 +235,8 @@
    "last": "2026-10"
   },
   "g8_ur_usd": {
-   "status": "error",
-   "last": "2026-11",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-11"
   },
   "g8_ur_eur": {
    "status": "ok",
@@ -273,9 +259,8 @@
    "last": "2026-11"
   },
   "g8_gdp_usd": {
-   "status": "error",
-   "last": "2026-Q3",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "status": "ok",
+   "last": "2026-Q3"
   },
   "g8_gdp_eur": {
    "status": "ok",
@@ -294,36 +279,27 @@
    "last": "2026-Q3"
   },
   "cnbc_hist": {
-   "status": "error",
+   "status": "ok",
    "missing": [
-    "@CL.1",
-    "@HG.1",
-    "AU10Y-AU",
-    "AU2Y-AU",
-    "AUD=",
-    "CAD=",
-    "CH10Y-CH",
-    "CH2Y-CH",
-    "CHF=",
     "EUR=",
-    "GBP=",
-    "JPY=",
-    "NZ10Y-NZ",
-    "NZ2Y-NZ",
-    "NZD="
+    "NZ2Y-NZ"
    ]
   }
  },
- "last_slow_run": "2026-12-21T12:51:52Z",
+ "last_slow_run": "2026-12-21T21:38:29Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-21T18:32:00Z",
+ "last_run": "2026-12-21T21:38:29Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "fed-path.json"
+  "fed-path.json",
+  "market.json",
+  "ecb.json",
+  "g8.json",
+  "hist.json"
  ],
- "last_data_change": "2026-12-21T18:32:00Z",
+ "last_data_change": "2026-12-21T21:38:29Z",
  "last_seb_run": "2026-12-18T22:02:00Z",
  "last_full_run": "2026-12-18T22:02:00Z"
 }
