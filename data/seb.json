@@ -6,8 +6,8 @@
  "url": "https://research.sebgroup.com/macro-ficc",
  "note": "Opinione di banca, non dato ufficiale, fuori dal punteggio. Gli estratti sono citazioni letterali del testo pubblicato da SEB; nessuna sintesi nostra.",
  "fetched": "2026-12-22T22:02:01Z",
- "status": "ok",
- "error": null,
+ "status": "error",
+ "error": "TimeoutError: The read operation timed out",
  "reports": [
   {
    "id": 84251,
@@ -150,5 +150,6 @@
    "has_attachment": true
   }
  ],
- "updated": "2026-12-22T22:02:01Z"
+ "updated": "2026-12-23T22:02:00Z",
+ "failed_at": "2026-12-23T22:02:00Z"
 }

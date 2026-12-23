@@ -3,7 +3,7 @@
   "cnbc": {
    "status": "ok",
    "n": 45,
-   "last_quote": "2026-12-23T21:31:51Z",
+   "last_quote": "2026-12-23T22:01:57Z",
    "missing": []
   },
   "statements_fed": {
@@ -80,19 +80,19 @@
   },
   "market_us_tips10": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "market_us_tips5": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "market_us_bei10": {
    "status": "ok",
-   "last": "2026-12-22"
+   "last": "2026-12-23"
   },
   "market_us_bei5": {
    "status": "ok",
-   "last": "2026-12-22"
+   "last": "2026-12-23"
   },
   "market_vix": {
    "status": "ok",
@@ -116,20 +116,21 @@
   },
   "cftc_legacy": {
    "status": "ok",
-   "last": "2026-12-16"
+   "last": "2026-12-21"
   },
   "cftc_tff": {
    "status": "ok",
-   "last": "2026-12-16"
+   "last": "2026-12-21"
   },
   "ecb_mirror": {
    "status": "ok",
    "errors": []
   },
   "seb": {
-   "status": "ok",
+   "status": "error",
    "mode": "api",
-   "n": 7
+   "n": 7,
+   "error": "TimeoutError: The read operation timed out"
   },
   "fed_path": {
    "status": "ok"
@@ -175,11 +176,11 @@
   },
   "g8_y2_usd": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "g8_y10_usd": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "g8_y2_eur": {
    "status": "ok",
@@ -291,16 +292,22 @@
    ]
   }
  },
- "last_slow_run": "2026-12-23T19:15:51Z",
+ "last_slow_run": "2026-12-23T22:02:00Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-23T21:32:00Z",
- "last_mode": "intraday",
+ "last_run": "2026-12-23T22:02:00Z",
+ "last_mode": "full",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "fed-path.json"
+  "fed-path.json",
+  "seb.json",
+  "market.json",
+  "ecb.json",
+  "cftc.json",
+  "g8.json",
+  "hist.json"
  ],
- "last_data_change": "2026-12-23T21:32:00Z",
- "last_seb_run": "2026-12-22T22:02:01Z",
- "last_full_run": "2026-12-22T22:02:01Z"
+ "last_data_change": "2026-12-23T22:02:00Z",
+ "last_seb_run": "2026-12-23T22:02:00Z",
+ "last_full_run": "2026-12-23T22:02:00Z"
 }
