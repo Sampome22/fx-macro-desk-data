@@ -2,9 +2,11 @@
  "sources": {
   "cnbc": {
    "status": "ok",
-   "n": 45,
-   "last_quote": "2026-12-23T01:48:10Z",
-   "missing": []
+   "n": 44,
+   "last_quote": "2026-12-23T12:10:02Z",
+   "missing": [
+    ".MOVE"
+   ]
   },
   "statements_fed": {
    "status": "ok",
@@ -28,11 +30,11 @@
   },
   "market_sonia": {
    "status": "ok",
-   "last": "2026-12-18"
+   "last": "2026-12-21"
   },
   "market_bank_rate": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "market_gilt_2y": {
    "status": "ok",
@@ -56,27 +58,27 @@
   },
   "market_estr": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "market_ecb_dfr": {
    "status": "ok",
-   "last": "2026-12-22"
+   "last": "2026-12-23"
   },
   "market_ecb_fwd_3m": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "market_ecb_fwd_6m": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "market_ecb_fwd_9m": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "market_ecb_fwd_12m": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "market_us_tips10": {
    "status": "ok",
@@ -144,15 +146,16 @@
   },
   "g8_rate_eur": {
    "status": "ok",
-   "last": "2026-12-22"
+   "last": "2026-12-23"
   },
   "g8_rate_gbp": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "g8_rate_jpy": {
-   "status": "ok",
-   "last": "2026-12-15"
+   "status": "error",
+   "last": "2026-12-15",
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "g8_rate_chf": {
    "status": "ok",
@@ -163,12 +166,14 @@
    "last": "2026-12-21"
   },
   "g8_rate_aud": {
-   "status": "ok",
-   "last": "2026-12-10"
+   "status": "error",
+   "last": "2026-12-10",
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "g8_rate_nzd": {
-   "status": "ok",
-   "last": "2026-12-11"
+   "status": "error",
+   "last": "2026-12-11",
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "g8_y2_usd": {
    "status": "ok",
@@ -180,11 +185,11 @@
   },
   "g8_y2_eur": {
    "status": "ok",
-   "last": "2026-12-22"
+   "last": "2026-12-23"
   },
   "g8_y10_eur": {
    "status": "ok",
-   "last": "2026-12-22"
+   "last": "2026-12-23"
   },
   "g8_y2_gbp": {
    "status": "ok",
@@ -196,11 +201,11 @@
   },
   "g8_y2_jpy": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "g8_y10_jpy": {
    "status": "ok",
-   "last": "2026-12-21"
+   "last": "2026-12-22"
   },
   "g8_y2_cad": {
    "status": "ok",
@@ -231,8 +236,9 @@
    "last": "2026-11"
   },
   "g8_cpi_aud": {
-   "status": "ok",
-   "last": "2026-10"
+   "status": "error",
+   "last": "2026-10",
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   "g8_ur_usd": {
    "status": "ok",
@@ -255,8 +261,9 @@
    "last": "2026-11"
   },
   "g8_ur_aud": {
-   "status": "ok",
-   "last": "2026-11"
+   "status": "error",
+   "last": "2026-11",
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   "g8_gdp_usd": {
    "status": "ok",
@@ -275,8 +282,9 @@
    "last": "2026-Q3"
   },
   "g8_gdp_aud": {
-   "status": "ok",
-   "last": "2026-Q3"
+   "status": "error",
+   "last": "2026-Q3",
+   "error": "HTTPError: HTTP Error 503: Service Temporarily Unavailable"
   },
   "cnbc_hist": {
    "status": "ok",
@@ -285,16 +293,20 @@
    ]
   }
  },
- "last_slow_run": "2026-12-22T22:02:01Z",
+ "last_slow_run": "2026-12-23T12:10:02Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-23T01:48:10Z",
+ "last_run": "2026-12-23T12:10:02Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "fed-path.json"
+  "fed-path.json",
+  "market.json",
+  "ecb.json",
+  "g8.json",
+  "hist.json"
  ],
- "last_data_change": "2026-12-23T01:48:10Z",
+ "last_data_change": "2026-12-23T12:10:02Z",
  "last_seb_run": "2026-12-22T22:02:01Z",
  "last_full_run": "2026-12-22T22:02:01Z"
 }
