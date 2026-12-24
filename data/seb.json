@@ -5,9 +5,9 @@
  "source": "SEB Macro & FICC Research, API pubblica research.sebgroup.com/mapi/v2/reports",
  "url": "https://research.sebgroup.com/macro-ficc",
  "note": "Opinione di banca, non dato ufficiale, fuori dal punteggio. Gli estratti sono citazioni letterali del testo pubblicato da SEB; nessuna sintesi nostra.",
- "fetched": "2026-12-22T22:02:01Z",
- "status": "error",
- "error": "TimeoutError: The read operation timed out",
+ "fetched": "2026-12-24T22:02:00Z",
+ "status": "ok",
+ "error": null,
  "reports": [
   {
    "id": 84251,
@@ -150,6 +150,5 @@
    "has_attachment": true
   }
  ],
- "updated": "2026-12-23T22:02:00Z",
- "failed_at": "2026-12-23T22:02:00Z"
+ "updated": "2026-12-24T22:02:00Z"
 }
