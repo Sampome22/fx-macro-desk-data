@@ -3,7 +3,7 @@
   "cnbc": {
    "status": "ok",
    "n": 28,
-   "last_quote": "2026-12-25T19:32:00Z",
+   "last_quote": "2026-12-25T20:02:00Z",
    "missing": [
     ".MOVE",
     ".VIX",
@@ -313,14 +313,14 @@
  },
  "last_slow_run": "2026-12-25T18:39:28Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-25T19:32:00Z",
+ "last_run": "2026-12-25T20:02:00Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
   "ecb.json"
  ],
- "last_data_change": "2026-12-25T19:32:00Z",
+ "last_data_change": "2026-12-25T20:02:00Z",
  "last_seb_run": "2026-12-24T22:02:00Z",
  "last_full_run": "2026-12-24T22:02:00Z"
 }
