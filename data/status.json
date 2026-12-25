@@ -3,7 +3,7 @@
   "cnbc": {
    "status": "ok",
    "n": 28,
-   "last_quote": "2026-12-25T21:32:00Z",
+   "last_quote": "2026-12-25T22:02:00Z",
    "missing": [
     ".MOVE",
     ".VIX",
@@ -306,21 +306,24 @@
   "cnbc_hist": {
    "status": "ok",
    "missing": [
-    "AU10Y-AU",
     "NZ2Y-NZ"
    ]
   }
  },
- "last_slow_run": "2026-12-25T18:39:28Z",
+ "last_slow_run": "2026-12-25T22:02:00Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-25T21:32:00Z",
- "last_mode": "intraday",
+ "last_run": "2026-12-25T22:02:00Z",
+ "last_mode": "full",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "ecb.json"
+  "seb.json",
+  "market.json",
+  "ecb.json",
+  "g8.json",
+  "hist.json"
  ],
- "last_data_change": "2026-12-25T21:32:00Z",
- "last_seb_run": "2026-12-24T22:02:00Z",
- "last_full_run": "2026-12-24T22:02:00Z"
+ "last_data_change": "2026-12-25T22:02:00Z",
+ "last_seb_run": "2026-12-25T22:02:00Z",
+ "last_full_run": "2026-12-25T22:02:00Z"
 }
