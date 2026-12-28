@@ -2,27 +2,9 @@
  "sources": {
   "cnbc": {
    "status": "ok",
-   "n": 28,
-   "last_quote": "2026-12-25T21:22:00Z",
-   "missing": [
-    ".MOVE",
-    ".VIX",
-    "@CL.1",
-    "@FF.1",
-    "@FF.10",
-    "@FF.11",
-    "@FF.12",
-    "@FF.13",
-    "@FF.2",
-    "@FF.3",
-    "@FF.4",
-    "@FF.5",
-    "@FF.6",
-    "@FF.7",
-    "@FF.8",
-    "@FF.9",
-    "@HG.1"
-   ]
+   "n": 45,
+   "last_quote": "2026-12-28T14:04:42Z",
+   "missing": []
   },
   "statements_fed": {
    "status": "ok",
@@ -74,27 +56,27 @@
   },
   "market_estr": {
    "status": "ok",
-   "last": "2026-12-23"
+   "last": "2026-12-24"
   },
   "market_ecb_dfr": {
    "status": "ok",
-   "last": "2026-12-25"
+   "last": "2026-12-28"
   },
   "market_ecb_fwd_3m": {
    "status": "ok",
-   "last": "2026-12-23"
+   "last": "2026-12-24"
   },
   "market_ecb_fwd_6m": {
    "status": "ok",
-   "last": "2026-12-23"
+   "last": "2026-12-24"
   },
   "market_ecb_fwd_9m": {
    "status": "ok",
-   "last": "2026-12-23"
+   "last": "2026-12-24"
   },
   "market_ecb_fwd_12m": {
    "status": "ok",
-   "last": "2026-12-23"
+   "last": "2026-12-24"
   },
   "market_us_tips10": {
    "status": "ok",
@@ -150,20 +132,19 @@
    "n": 7
   },
   "fed_path": {
-   "status": "error",
-   "error": "nessun future Fed Funds nella risposta CNBC"
+   "status": "ok"
   },
   "g8_rate_usd": {
    "status": "ok",
-   "last": "2026-12-25"
+   "last": "2026-12-28"
   },
   "g8_rate_usd_lo": {
    "status": "ok",
-   "last": "2026-12-25"
+   "last": "2026-12-28"
   },
   "g8_rate_eur": {
    "status": "ok",
-   "last": "2026-12-25"
+   "last": "2026-12-28"
   },
   "g8_rate_gbp": {
    "status": "ok",
@@ -176,7 +157,7 @@
   },
   "g8_rate_chf": {
    "status": "ok",
-   "last": "2026-12-18"
+   "last": "2026-12-25"
   },
   "g8_rate_cad": {
    "status": "ok",
@@ -202,11 +183,11 @@
   },
   "g8_y2_eur": {
    "status": "ok",
-   "last": "2026-12-23"
+   "last": "2026-12-28"
   },
   "g8_y10_eur": {
    "status": "ok",
-   "last": "2026-12-23"
+   "last": "2026-12-28"
   },
   "g8_y2_gbp": {
    "status": "ok",
@@ -218,11 +199,11 @@
   },
   "g8_y2_jpy": {
    "status": "ok",
-   "last": "2026-12-24"
+   "last": "2026-12-25"
   },
   "g8_y10_jpy": {
    "status": "ok",
-   "last": "2026-12-24"
+   "last": "2026-12-25"
   },
   "g8_y2_cad": {
    "status": "ok",
@@ -310,15 +291,21 @@
    ]
   }
  },
- "last_slow_run": "2026-12-25T22:02:00Z",
+ "last_slow_run": "2026-12-28T14:04:43Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-26T01:50:15Z",
+ "last_run": "2026-12-28T14:04:43Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
-  "daily-closes.json"
+  "daily-closes.json",
+  "fed-path.json",
+  "ecb.json",
+  "market.json",
+  "ecb.json",
+  "g8.json",
+  "hist.json"
  ],
- "last_data_change": "2026-12-26T01:50:15Z",
+ "last_data_change": "2026-12-28T14:04:43Z",
  "last_seb_run": "2026-12-25T22:02:00Z",
  "last_full_run": "2026-12-25T22:02:00Z"
 }
