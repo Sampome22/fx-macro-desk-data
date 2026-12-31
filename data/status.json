@@ -2,9 +2,11 @@
  "sources": {
   "cnbc": {
    "status": "ok",
-   "n": 45,
-   "last_quote": "2026-12-31T01:59:02Z",
-   "missing": []
+   "n": 44,
+   "last_quote": "2026-12-31T12:58:31Z",
+   "missing": [
+    ".MOVE"
+   ]
   },
   "statements_fed": {
    "status": "ok",
@@ -28,11 +30,11 @@
   },
   "market_sonia": {
    "status": "ok",
-   "last": "2026-12-24"
+   "last": "2026-12-29"
   },
   "market_bank_rate": {
    "status": "ok",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "market_gilt_2y": {
    "status": "ok",
@@ -56,11 +58,11 @@
   },
   "market_estr": {
    "status": "ok",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "market_ecb_dfr": {
    "status": "ok",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "market_ecb_fwd_3m": {
    "status": "ok",
@@ -88,11 +90,11 @@
   },
   "market_us_bei10": {
    "status": "ok",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "market_us_bei5": {
    "status": "ok",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "market_vix": {
    "status": "ok",
@@ -144,11 +146,11 @@
   },
   "g8_rate_eur": {
    "status": "ok",
-   "last": "2026-12-30"
+   "last": "2026-12-31"
   },
   "g8_rate_gbp": {
    "status": "ok",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   "g8_rate_jpy": {
    "status": "error",
@@ -291,16 +293,20 @@
    ]
   }
  },
- "last_slow_run": "2026-12-30T22:02:00Z",
+ "last_slow_run": "2026-12-31T12:58:39Z",
  "schema": "fxdesk.status/1",
- "last_run": "2026-12-31T01:59:02Z",
+ "last_run": "2026-12-31T12:58:39Z",
  "last_mode": "intraday",
  "changed_last_run": [
   "intraday.json",
   "daily-closes.json",
-  "fed-path.json"
+  "fed-path.json",
+  "market.json",
+  "ecb.json",
+  "g8.json",
+  "hist.json"
  ],
- "last_data_change": "2026-12-31T01:59:02Z",
+ "last_data_change": "2026-12-31T12:58:39Z",
  "last_seb_run": "2026-12-30T22:02:00Z",
  "last_full_run": "2026-12-30T22:02:00Z"
 }
